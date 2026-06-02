@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" fill="none">
+
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="960" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFBFC"/><stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#312E81" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L5,3 L0,6 Z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L5,3 L0,6 Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L5,3 L0,6 Z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arr-green" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L5,3 L0,6 Z" fill="#10B981"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="url(#bg2)"/>
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="700" fill="#0F172A">&#20135;&#21697;&#36793;&#30028;&#19982;&#31995;&#32479;&#38598;&#25104;</text>
+  <text x="480" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#19977;&#21015;&#24067;&#23616;&#65306;IM &#38598;&#25104; &#183; But-You &#33258;&#30740; &#183; Agent &#29983;&#24577;</text>
+
+  <!-- connectors (under nodes) -->
+  <g fill="none">
+    <path d="M366 114 L366 154" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M840 114 L840 110" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M272 188 L218 188" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+    <path d="M218 204 L272 204" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+    <path d="M48 256 L48 272 L492 272 L492 238" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+    <path d="M680 238 L680 288 L48 288 L48 256" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+    <path d="M680 196 L754 196" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+    <path d="M840 156 L840 166" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+    <path d="M840 252 L840 260" stroke="#C4B5FD" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+    <path d="M840 326 L840 340" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+    <path d="M586 240 L586 308 L416 308 L416 326" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="10" fill="#64748B">
+    <text x="332" y="108">&#32842;&#22825;</text>
+    <text x="848" y="106">&#37197;&#32622;</text>
+    <text x="228" y="182" fill="#0369A1">SDK</text>
+    <text x="228" y="216" fill="#0369A1">WS</text>
+    <text x="288" y="266" fill="#0369A1">Webhook</text>
+    <text x="288" y="302" fill="#0369A1">REST</text>
+    <text x="700" y="188" fill="#6D28D9">Event</text>
+    <text x="594" y="278" fill="#047857">&#19994;&#21153;&#25991;&#20214;</text>
+  </g>
+
+  <!-- actors -->
+  <g filter="url(#sh)">
+    <ellipse cx="366" cy="88" rx="58" ry="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="366" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#334155">&#22242;&#38431;&#29992;&#25143;</text>
+  </g>
+  <g filter="url(#sh)">
+    <ellipse cx="840" cy="88" rx="68" ry="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="840" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#334155">Agent &#31649;&#29702;&#21592;</text>
+  </g>
+
+  <!-- left: OpenIM -->
+  <g filter="url(#sh)">
+    <rect x="48" y="168" width="168" height="88" rx="12" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <text x="132" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#0369A1">OpenIM</text>
+    <text x="132" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">&#28040;&#24687; &#183; &#32676;&#32452; &#183; Webhook</text>
+    <text x="132" y="234" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">REST · IM &#23186;&#20307; MinIO</text>
+  </g>
+
+  <!-- center: But-You -->
+  <rect x="252" y="128" width="456" height="128" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="268" y="146" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">But-You</text>
+  <g filter="url(#sh)">
+    <rect x="272" y="154" width="188" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="366" y="180" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">&#32842;&#22825;&#23458;&#25143;&#31471;</text>
+    <text x="366" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">OpenIM SDK</text>
+    <text x="366" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#94A3B8">Web / Desktop / Mobile</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="154" width="188" height="84" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="586" y="180" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">im-bridge</text>
+    <text x="586" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">Webhook &#183; &#20107;&#20214;&#36335;&#30001;</text>
+    <text x="586" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#94A3B8">&#22238;&#32676;&#28040;&#24687; &#183; IM App &#23618;</text>
+  </g>
+
+  <!-- right: DiOS stack -->
+  <g filter="url(#sh)">
+    <rect x="756" y="110" width="168" height="44" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="840" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#6D28D9">DiOS Console</text>
+    <text x="840" y="146" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">Agent / Skills / LLM</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="756" y="168" width="168" height="84" rx="12" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+    <text x="840" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#6D28D9">DiOS</text>
+    <text x="840" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">Agent &#27835;&#29702; &#183; &#20107;&#20214;&#35746;&#38405;</text>
+    <text x="840" y="234" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#94A3B8">Runtime Manager</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="756" y="262" width="168" height="64" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="840" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#5B21B6">DiAgent</text>
+    <text x="840" y="308" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">Bot &#183; Skills &#183; MCP</text>
+  </g>
+  <rect x="756" y="342" width="168" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="840" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#475569">LLM API</text>
+  <text x="840" y="378" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">OpenAI &#20860;&#23481;</text>
+
+  <!-- storage -->
+  <g filter="url(#sh)">
+    <rect x="318" y="328" width="196" height="58" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="416" y="354" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#047857">SeaweedFS</text>
+    <text x="416" y="372" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">&#32426;&#35201; &#183; &#22823;&#25991;&#20214; &#183; Agent &#36755;&#20986;</text>
+  </g>
+
+  <!-- legend -->
+  <rect x="48" y="408" width="864" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="64" y="426" width="12" height="12" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="82" y="436" font-family="system-ui,sans-serif" font-size="10" fill="#334155">But-You &#33258;&#30740;</text>
+  <rect x="168" y="426" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="186" y="436" font-family="system-ui,sans-serif" font-size="10" fill="#334155">IM &#38598;&#25104;</text>
+  <rect x="268" y="426" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="286" y="436" font-family="system-ui,sans-serif" font-size="10" fill="#334155">Agent &#29983;&#24577;</text>
+  <rect x="368" y="426" width="12" height="12" rx="2" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="386" y="436" font-family="system-ui,sans-serif" font-size="10" fill="#334155">&#23545;&#35937;&#23384;&#20648;</text>
+  <rect x="468" y="426" width="12" height="12" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+  <text x="486" y="436" font-family="system-ui,sans-serif" font-size="10" fill="#334155">&#22806;&#37096;&#20381;&#36182;</text>
+  <text x="64" y="456" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">&#33539;&#22260;&#22806;&#35265; PRD &#167;9&#65307;Bot &#32463; OpenIM &#20197;&#32676;&#25104;&#21592;&#36523;&#20221;&#25910;&#21457;&#28040;&#24687;</text>
+</svg>

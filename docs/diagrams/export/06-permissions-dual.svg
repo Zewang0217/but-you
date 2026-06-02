@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" fill="none">
+
+  <rect width="920" height="440" fill="#FAFBFC"/>
+  <text x="460" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0F172A">&#22270; 4-1 IM &#26435;&#38480;&#19982; Agent &#27835;&#29702;&#26435;&#38480;&#65288;&#21452;&#36712;&#65289;</text>
+  <rect x="40" y="60" width="400" height="340" rx="14" fill="#FFF" stroke="#38BDF8" stroke-width="2"/>
+  <text x="240" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#0369A1">OpenIM &#32676;&#32452;&#27169;&#22411;</text>
+  <text x="60" y="120" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#35841;&#33021;&#22312;&#32676;&#37324;&#35828;&#35805;&#12289;&#36992;&#20154;&#12289;&#20256;&#25991;&#20214;</text>
+  <rect x="60" y="140" width="360" height="40" rx="6" fill="#F0F9FF"/><text x="76" y="165" font-family="system-ui,sans-serif" font-size="11" fill="#334155">&#21457;&#36865;&#32676;&#28040;&#24687; &#183; &#26222;&#36890;&#25104;&#21592; / &#31649;&#29702;&#21592; / Bot</text>
+  <rect x="60" y="190" width="360" height="40" rx="6" fill="#F0F9FF"/><text x="76" y="215" font-family="system-ui,sans-serif" font-size="11" fill="#334155">&#36992;&#35831;&#20154;&#31867;&#25104;&#21592; &#183; &#20165;&#32676;&#31649;&#29702;&#21592;</text>
+  <rect x="60" y="240" width="360" height="40" rx="6" fill="#F0F9FF"/><text x="76" y="265" font-family="system-ui,sans-serif" font-size="11" fill="#334155">&#36992;&#35831; Bot &#20837;&#32676; &#183; &#20165;&#32676;&#31649;&#29702;&#21592;</text>
+  <rect x="60" y="290" width="360" height="40" rx="6" fill="#F8FAFC"/><text x="76" y="315" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">Bot &#25509;&#25910;&#28040;&#24687; &#183; &#30001;&#35302;&#21457;&#31574;&#30053;&#20915;&#23450;</text>
+  <rect x="480" y="60" width="400" height="340" rx="14" fill="#FFF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="680" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#6D28D9">DiOS Agent &#27835;&#29702;</text>
+  <text x="500" y="120" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#35841;&#33021;&#37197;&#32622; Bot&#12289;LLM&#12289;Skills&#12289;&#35302;&#21457;&#35268;&#21017;</text>
+  <rect x="500" y="140" width="360" height="40" rx="6" fill="#F5F3FF"/><text x="516" y="165" font-family="system-ui,sans-serif" font-size="11" fill="#334155">&#21019;&#24314;/&#32534;&#36753; Agent &#183; Agent &#31649;&#29702;&#21592;</text>
+  <rect x="500" y="190" width="360" height="40" rx="6" fill="#F5F3FF"/><text x="516" y="215" font-family="system-ui,sans-serif" font-size="11" fill="#334155">LLM / MCP / Skills &#37197;&#32622;</text>
+  <rect x="500" y="240" width="360" height="40" rx="6" fill="#F5F3FF"/><text x="516" y="265" font-family="system-ui,sans-serif" font-size="11" fill="#334155">mention / listen_all &#31574;&#30053;</text>
+  <rect x="500" y="290" width="360" height="40" rx="6" fill="#F8FAFC"/><text x="516" y="315" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#32676;&#20869;&#35302;&#21457; Bot &#183; &#26222;&#36890;&#25104;&#21592; @</text>
+  <rect x="200" y="360" width="520" height="56" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="460" y="384" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#92400E">Bot &#26377;&#25928;&#26435;&#38480; = IM &#22312;&#32676;&#21457;&#35328; + &#21487;&#35265;&#28040;&#24687;&#33539;&#22260; + Skills/MCP</text>
+  <text x="460" y="404" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#78350F">&#20004;&#36712;&#29420;&#31435;&#37197;&#32622;&#65292;&#22312;&#32676;&#20869;&#27719;&#21512;</text>
+</svg>

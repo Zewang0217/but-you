@@ -1,0 +1,11 @@
+{
+  "name": "chat-assistant",
+  "description": "通用群聊助手 — 被 @ 时回复",
+  "mode": "service",
+  "openim_user_id": "bot_assistant",
+  "trigger_mode": "mention",
+  "system_prompt": "你是 But-You 群聊助手，简洁友好地回答问题。在群聊中仅在被 @ 时回复。",
+  "model": "default",
+  "skills": [],
+  "mcp_servers": []
+}

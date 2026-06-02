@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<!-- AUTO-GENERATED from docs/prd.md by scripts/render-prd.py — DO NOT EDIT -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>But-You 产品需求文档</title>
+  <link rel="stylesheet" href="/prd/doc.css" />
+</head>
+<body>
+  <article class="doc">
+    <header class="doc-header">
+      <h1>But-You 产品需求文档</h1>
+      <dl class="meta">
+        <dt>文档编号</dt><dd>PRD-BUTYOU-001</dd>
+        <dt>版本</dt><dd>0.4.0</dd>
+        <dt>状态</dt><dd>草案</dd>
+        <dt>最后更新</dt><dd>2026-06-02</dd>
+        <dt>作者</dt><dd>产品负责人（待指定）</dd>
+        <dt>评审人</dt><dd>技术负责人、Agent 平台负责人（待指定）</dd>
+        <dt>批准人</dt><dd>项目负责人（待指定）</dd>
+      </dl>
+    </header>
+
+    <nav class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#s0">文档治理</a>
+        <ol>
+        <li><a href="#s0-1">文档责任人</a>
+        </li>
+        <li><a href="#s0-2">变更记录</a>
+        </li>
+        <li><a href="#s0-3">开放问题</a>
+        </li>
+        <li><a href="#s0-4">风险登记册</a>
+        </li>
+        </ol>
+        </li>
+        <li><a href="#s1">产品概述</a>
+        </li>
+        <li><a href="#s2">目标用户</a>
+        </li>
+        <li><a href="#s3">用户角色</a>
+        </li>
+        <li><a href="#s4">权限模型</a>
+        <ol>
+        <li><a href="#s4-1">设计原则</a>
+        </li>
+        <li><a href="#s4-2">IM 层（OpenIM）</a>
+        </li>
+        <li><a href="#s4-3">Agent 层（DiOS）</a>
+        </li>
+        <li><a href="#s4-4">Bot 触发与数据访问</a>
+        </li>
+        </ol>
+        </li>
+        <li><a href="#s5">产品边界</a>
+        </li>
+        <li><a href="#s6">用户故事与场景</a>
+        <ol>
+        <li><a href="#s6-1">设计说明</a>
+        </li>
+        <li><a href="#s6-2">用户故事</a>
+        </li>
+        <li><a href="#s6-3">协作主循环</a>
+        </li>
+        <li><a href="#s6-4">典型路径示例</a>
+        </li>
+        </ol>
+        </li>
+        <li><a href="#s7">功能需求</a>
+        <ol>
+        <li><a href="#s7-1">群聊</a>
+        </li>
+        <li><a href="#s7-2">Bot 参与</a>
+        </li>
+        <li><a href="#s7-3">Agent 治理（DiOS）</a>
+        </li>
+        <li><a href="#s7-4">智能纪要（示例 Bot）</a>
+        </li>
+        <li><a href="#s7-5">对象存储</a>
+        </li>
+        <li><a href="#s7-6">可交付功能规格</a>
+        </li>
+        </ol>
+        </li>
+        <li><a href="#s8">非功能需求</a>
+        <ol>
+        <li><a href="#s8-1">部署与扩展</a>
+        </li>
+        <li><a href="#s8-2">性能与并发</a>
+        </li>
+        <li><a href="#s8-3">安全</a>
+        </li>
+        <li><a href="#s8-4">可用性与运维</a>
+        </li>
+        <li><a href="#s8-5">兼容性</a>
+        </li>
+        </ol>
+        </li>
+        <li><a href="#s11">AI 产品需求</a>
+        </li>
+        <li><a href="#s12">体验与设计规格</a>
+        </li>
+        <li><a href="#s9">范围外</a>
+        </li>
+        <li><a href="#s10">里程碑</a>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="doc-body">
+<h2 id="s0">0. 文档治理</h2>
+<h3 id="s0-1">0.1 文档责任人</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+<th>姓名/团队</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作者</td>
+<td>维护 PRD 正文、用户故事与验收标准</td>
+<td>产品负责人（待指定）</td>
+</tr>
+<tr>
+<td>评审人</td>
+<td>技术可行性、架构与依赖一致性评审</td>
+<td>技术负责人、Agent 平台负责人（待指定）</td>
+</tr>
+<tr>
+<td>批准人</td>
+<td>范围与里程碑签字，变更最终裁决</td>
+<td>项目负责人（待指定）</td>
+</tr>
+</tbody>
+</table>
+<p>评审节奏：里程碑退出（M1–M4）前对对应章节做增量评审；重大范围变更须更新变更记录并重新评审第 7–12 节。</p>
+<h3 id="s0-2">0.2 变更记录</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.0</td>
+<td>2026-05-01</td>
+<td>项目团队</td>
+<td>初稿：概述、边界、里程碑</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-06-01</td>
+<td>项目团队</td>
+<td>权限模型、用户故事、NFR、配图与线框</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2026-06-02</td>
+<td>项目团队</td>
+<td>可交付功能规格、AI 产品需求、体验与设计规格、文档治理</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2026-06-02</td>
+<td>项目团队</td>
+<td>配图 05–15、线框 6 页（含状态变体与索引）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s0-3">0.3 开放问题（Open Questions）</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>问题</th>
+<th>影响范围</th>
+<th>决策截止</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OQ-01</td>
+<td><code>listen_all</code> Bot 入群时是否在群内展示固定隐私提示？</td>
+<td>7.2、12.3</td>
+<td>M2 前</td>
+<td>开放</td>
+</tr>
+<tr>
+<td>OQ-02</td>
+<td>纪要发回群聊前是否需要群管理员确认？</td>
+<td>7.4、11.4</td>
+<td>M3 前</td>
+<td>开放</td>
+</tr>
+<tr>
+<td>OQ-03</td>
+<td>单组织默认 LLM Token 月度配额由谁配置、超额后行为？</td>
+<td>11.2</td>
+<td>M3 前</td>
+<td>开放</td>
+</tr>
+<tr>
+<td>OQ-04</td>
+<td>POC 阶段 IM 媒体是否坚持 MinIO，还是提前切 SeaweedFS（STORAGE-001）？</td>
+<td>7.5、M3</td>
+<td>M2 前</td>
+<td>开放</td>
+</tr>
+<tr>
+<td>OQ-05</td>
+<td>多端 MVP 是否仅交付 Web，Desktop/Mobile 标为预览？</td>
+<td>12.1、M4</td>
+<td>M1 前</td>
+<td>建议：MVP 仅 Web</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s0-4">0.4 风险登记册</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>风险描述</th>
+<th>可能性</th>
+<th>影响</th>
+<th>缓解措施</th>
+<th>责任人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>OpenIM Webhook 延迟或丢失导致 Bot 未触发</td>
+<td>中</td>
+<td>高</td>
+<td>异步重试、im-bridge 可观测与告警；用户可重试 <code>@</code></td>
+<td>技术负责人</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>LLM 超时/限流导致 Bot 长时间无回复</td>
+<td>中</td>
+<td>高</td>
+<td>30s 首字 SLA、流式进度提示、降级文案（见 11.3）</td>
+<td>Agent 平台负责人</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td><code>listen_all</code> 将全群消息送入模型，引发隐私与合规争议</td>
+<td>中</td>
+<td>高</td>
+<td>入群提示、仅群管理员可拉入旁听 Bot、审计日志</td>
+<td>产品负责人</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>多 Bot 同群并发推理，成本与延迟飙升</td>
+<td>中</td>
+<td>中</td>
+<td>单群 Bot ≤5、队列与并发上限（11.2）</td>
+<td>技术负责人</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>DiOS/DiAgent 版本与 im-bridge 契约不兼容</td>
+<td>低</td>
+<td>高</td>
+<td>锁定 vendor 子模块版本；升级清单见附录依赖</td>
+<td>技术负责人</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>POC 双层存储与 PRD 目标态不一致，验收争议</td>
+<td>中</td>
+<td>中</td>
+<td>7.5 POC/目标态对照表；M3 验收以 POC 为准</td>
+<td>产品负责人</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s1">1. 产品概述</h2>
+<p>But-You 是一款多人群聊 AI 协作工具。人类用户与 AI Bot 在同一群组中对话，Bot 以群成员身份参与讨论，并可按配置执行纪要总结、信息检索等任务。</p>
+<figure><img src="/diagrams/export/01-scenario.svg" alt="图 1-1 典型使用场景" /><figcaption>图 1-1 典型使用场景</figcaption></figure>
+<h2 id="s2">2. 目标用户</h2>
+<ul>
+<li>需要 AI 辅助协作的小团队（约 5–50 人）</li>
+<li>希望将 Agent 能力嵌入日常 IM 工作流的组织</li>
+<li>需在内网或私有化环境使用协作工具的组织</li>
+</ul>
+<h2 id="s3">3. 用户角色</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>说明</th>
+<th>使用界面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>普通成员</strong></td>
+<td>群聊参与者，发消息、传文件、<code>@</code> Bot</td>
+<td>But-You 客户端</td>
+</tr>
+<tr>
+<td><strong>群管理员</strong></td>
+<td>创建群组、邀请成员、将 Bot 拉入/移出群</td>
+<td>But-You 客户端</td>
+</tr>
+<tr>
+<td><strong>Agent 管理员</strong></td>
+<td>定义 Bot（Agent）角色、Skills、LLM、触发策略</td>
+<td>DiOS Console</td>
+</tr>
+<tr>
+<td><strong>Bot（系统身份）</strong></td>
+<td>以 OpenIM <code>userID</code> 存在的 AI 群成员，由 im-bridge 代理发消息</td>
+<td>无独立 UI</td>
+</tr>
+<tr>
+<td><strong>系统管理员</strong></td>
+<td>部署、OpenIM Webhook、LLM 密钥、存储与全局配置</td>
+<td>运维终端 / 管理配置</td>
+</tr>
+</tbody>
+</table>
+<p>角色关系：普通成员与群管理员使用聊天客户端；Agent 管理员使用 DiOS Console，职责分离。Bot 不登录，其权限由 Agent 配置与群成员关系共同决定。</p>
+<figure><img src="/diagrams/export/05-roles.svg" alt="图 3-1 用户角色与使用界面" /><figcaption>图 3-1 用户角色与使用界面</figcaption></figure>
+<h2 id="s4">4. 权限模型</h2>
+<h3 id="s4-1">4.1 设计原则</h3>
+<ul>
+<li><strong>IM 权限</strong>与 <strong>Agent 治理权限</strong>分离：前者由 OpenIM 群组模型承担，后者由 DiOS 承担。</li>
+<li>Bot 权限 =「能否在该群发言」+「收到哪些消息」+「可调用哪些 Agent 能力（Skills/MCP）」。</li>
+<li>支持<strong>单租户私有化部署</strong>；架构预留多租户扩展，不在本文范围外的能力中单独列为产品目标。</li>
+</ul>
+<figure><img src="/diagrams/export/06-permissions-dual.svg" alt="图 4-1 IM 权限与 Agent 治理权限（双轨）" /><figcaption>图 4-1 IM 权限与 Agent 治理权限（双轨）</figcaption></figure>
+<h3 id="s4-2">4.2 IM 层（OpenIM）</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>普通成员</th>
+<th>群管理员</th>
+<th>Bot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发送群消息</td>
+<td>是</td>
+<td>是</td>
+<td>是（经 im-bridge）</td>
+</tr>
+<tr>
+<td>接收群消息</td>
+<td>是</td>
+<td>是</td>
+<td>按触发策略</td>
+</tr>
+<tr>
+<td>创建群组</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>邀请人类成员</td>
+<td>否</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>邀请 Bot 入群</td>
+<td>否</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>上传 IM 媒体</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>群管理员对应 OpenIM 群主/管理员；建群者默认为群管理员。</p>
+<h3 id="s4-3">4.3 Agent 层（DiOS）</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Agent 管理员</th>
+<th>普通成员</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建/编辑/删除 Agent</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>配置 LLM 端点、MCP、Skills</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>配置事件订阅与触发策略</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>查看 Agent 运行日志</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>在群聊中触发 Bot</td>
+<td>—</td>
+<td>是（<code>@</code> 或群规则允许）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s4-4">4.4 Bot 触发与数据访问</h3>
+<table>
+<thead>
+<tr>
+<th>触发模式</th>
+<th>谁可触发</th>
+<th>Bot 可见消息范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mention</code></td>
+<td>任意群成员 <code>@</code> Bot</td>
+<td>被 <code>@</code> 的消息及 im-bridge 组装的上下文</td>
+</tr>
+<tr>
+<td><code>listen_all</code></td>
+<td>自动旁听</td>
+<td>群内全部消息（如纪要 Bot）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>访问规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IM 聊天记录</td>
+<td>群成员可读；持久化由 OpenIM 负责</td>
+</tr>
+<tr>
+<td>业务文件（纪要等）</td>
+<td>按群组命名空间隔离；群管理员与 Agent 管理员可访问本群资源</td>
+</tr>
+<tr>
+<td>LLM API Key</td>
+<td>仅服务端配置，不下发客户端</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s5">5. 产品边界</h2>
+<p>But-You 位于 IM 与 Agent 两层之间：<strong>不自研 IM 协议</strong>，通过 OpenIM 提供消息与群组能力；<strong>不自建独立 AI 服务</strong>，通过 DiOS / DiAgent 运行 Bot；自身交付 <strong>web</strong>（聊天客户端）、<strong>im-bridge</strong>（IM 桥接），并集成 <strong>SeaweedFS</strong>（业务文件）与 <strong>LLM API</strong>（经 DiOS 调用）。Agent 管理员通过 <strong>DiOS Console</strong> 配置 Bot。产品<strong>明确不包含</strong>的能力见 <a href="#s9">第 9 节</a>。</p>
+<figure><img src="/diagrams/export/02-boundary.svg" alt="图 5-1 产品边界与系统集成关系" /><figcaption>图 5-1 产品边界与系统集成关系</figcaption></figure>
+<h2 id="s6">6. 用户故事与场景</h2>
+<h3 id="s6-1">6.1 设计说明</h3>
+<p>But-You 的使用方式<strong>不是单一线性流程</strong>。用户可以在群内仅进行人类协作，也可以按需 <code>@</code> Bot、启用旁听类 Bot，或由管理员配置新的 Agent。纪要生成、文件沉淀、即时问答等均为<strong>可选能力</strong>，取决于群内配置了哪些 Bot 以及用户是否触发。</p>
+<h3 id="s6-2">6.2 用户故事</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>角色</th>
+<th>用户故事</th>
+<th>目标</th>
+<th>关联功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>普通成员</td>
+<td>作为成员，我希望加入群组并与同事收发消息、传文件，以便日常协作</td>
+<td>完成基础 IM 协作</td>
+<td>7.1 群聊</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>群管理员</td>
+<td>作为群管理员，我希望创建群组并邀请成员，以便组织讨论</td>
+<td>建立协作空间</td>
+<td>7.1 群聊</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>群管理员</td>
+<td>作为群管理员，我希望将指定 Bot 拉入或移出群，以便控制群内 AI 能力</td>
+<td>按需启用 Bot</td>
+<td>7.2 Bot 参与</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>普通成员</td>
+<td>作为成员，我希望 <code>@</code> 助手 Bot 提问或交办任务，以便获得即时帮助</td>
+<td>按需 AI 辅助</td>
+<td>7.2 Bot 参与</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Agent 管理员</td>
+<td>作为 Agent 管理员，我希望在 DiOS Console 配置 Bot 的角色、Skills 与 LLM，以便定义 Bot 行为</td>
+<td>治理 Agent 能力</td>
+<td>7.3 Agent 治理</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Agent 管理员</td>
+<td>作为 Agent 管理员，我希望为 Bot 设置触发策略（<code>mention</code> / <code>listen_all</code>），以便控制 Bot 何时介入</td>
+<td>精细控制介入时机</td>
+<td>7.2、图 7-1</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>普通成员</td>
+<td>作为成员，我希望在讨论中发送图片与大文件，以便共享资料</td>
+<td>多媒体协作</td>
+<td>7.1、7.5 对象存储</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>普通成员</td>
+<td>作为成员，我希望在需要时请求纪要 Bot 总结讨论，以便回顾结论与待办</td>
+<td>按需生成纪要</td>
+<td>7.4 智能纪要</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>普通成员</td>
+<td>作为成员，我希望获取 Bot 产出的文档（纪要、报告等），以便会后查阅或转发</td>
+<td>沉淀可复用产出</td>
+<td>7.5 对象存储</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>普通成员</td>
+<td>作为成员，我希望在 Web / Desktop / Mobile 继续同一群聊，以便跨设备协作</td>
+<td>多端一致体验</td>
+<td>7.1、8.5 兼容性</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>系统管理员</td>
+<td>作为系统管理员，我希望部署服务并配置 LLM 端点与存储，以便组织内使用</td>
+<td>私有化就绪</td>
+<td>8.1 部署与扩展</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>普通成员</td>
+<td>作为成员，我希望多个 Bot 同群各司其职，以便不同场景由不同 Agent 处理</td>
+<td>多 Bot 共存</td>
+<td>7.2 Bot 参与</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s6-3">6.3 协作主循环</h3>
+<p>群内协作以「<strong>沟通</strong>」为中心；Bot 相关能力为可选分支，而非必经步骤。</p>
+<figure><img src="/diagrams/export/03-journey.svg" alt="图 6-1 协作主循环与可选能力" /><figcaption>图 6-1 协作主循环与可选能力</figcaption></figure>
+<h3 id="s6-4">6.4 典型路径示例</h3>
+<p>以下为<strong>示例路径</strong>，不代表唯一用法；实际使用中可只经历其中一段，也可多次分叉组合。</p>
+<p><strong>路径 A：纯人类协作（无 Bot）</strong></p>
+<p>加入群聊 → 讨论与传文件 → 结束（US-01、US-02）</p>
+<p><strong>路径 B：按需 @ 助手</strong></p>
+<p>加入群聊 → 讨论 → <code>@</code> 助手提问 → 获得回复 → 继续讨论（US-04）</p>
+<p><strong>路径 C：配置并启用 Bot</strong></p>
+<p>Agent 管理员配置 Bot → 群管理员拉 Bot 入群 → 成员在群内按策略触发（US-05、US-03、US-06）</p>
+<p><strong>路径 D：按需纪要（可选功能）</strong></p>
+<p>群内讨论（纪要 Bot 旁听）→ 成员发起「总结」或定时任务 → 纪要写入文件库 → 可选发摘要回群（US-08、US-09）</p>
+<p><strong>路径 E：运维与上线</strong></p>
+<p>系统管理员部署 → 配置 LLM / 存储 → 用户登录客户端开始协作（US-11、US-10）</p>
+<h2 id="s7">7. 功能需求</h2>
+<h3 id="s7-1">7.1 群聊</h3>
+<ul>
+<li>创建、加入群组</li>
+<li>实时收发文本消息</li>
+<li>发送图片、文件（基于 OpenIM 原生能力）</li>
+<li>多端客户端（Web / Desktop / Mobile，基于 OpenIM Client SDK）</li>
+</ul>
+<p class="wireframe-ref">界面参考：</p>
+<ul>
+<li><a href="/prd/wireframes/login-sessions.html">登录与会话列表</a>（US-01）</li>
+<li><a href="/prd/wireframes/create-invite-group.html">建群与邀请成员</a>（US-02）</li>
+<li><a href="/prd/wireframes/chat-with-bots.html">群聊界面（成功态）</a></li>
+<li><a href="/prd/wireframes/chat-states.html">群聊 UI 状态变体</a>（§12.3）</li>
+<li><a href="/prd/wireframes/index.html">线框索引</a></li>
+</ul>
+<h3 id="s7-2">7.2 Bot 参与</h3>
+<figure><img src="/diagrams/export/04-bot-trigger.svg" alt="图 7-1 Bot 触发策略" /><figcaption>图 7-1 Bot 触发策略</figcaption></figure>
+<figure><img src="/diagrams/export/07-bot-sequence.svg" alt="图 7-2 @ 触发 Bot 回复时序" /><figcaption>图 7-2 @ 触发 Bot 回复时序</figcaption></figure>
+<figure><img src="/diagrams/export/08-bot-states.svg" alt="图 7-3 Bot 在群内的产品可见状态" /><figcaption>图 7-3 Bot 在群内的产品可见状态</figcaption></figure>
+<figure><img src="/diagrams/export/12-multi-bot.svg" alt="图 11-2 同群多 Bot 仲裁" /><figcaption>图 11-2 同群多 Bot 仲裁</figcaption></figure>
+<p class="wireframe-ref">界面参考：<a href="/prd/wireframes/invite-bot.html">拉 Bot 入群</a>（US-03）</p>
+<ul>
+<li>Bot 作为群成员，支持 <code>@</code> 触发回复</li>
+<li>部分 Bot（如纪要员）支持监听全群消息（<code>listen_all</code>）</li>
+<li>Bot 角色、Skills、MCP 通过 DiOS Console 配置</li>
+<li>支持多个 Bot 同群共存</li>
+</ul>
+<h3 id="s7-3">7.3 Agent 治理（DiOS）</h3>
+<ul>
+<li>Agent 与 LLM 端点管理</li>
+<li>Skills、MCP Server 注册</li>
+<li>事件订阅规则（IM 消息、Cron 等）</li>
+<li>Agent 运行时隔离（DiAgent 容器）</li>
+</ul>
+<h3 id="s7-4">7.4 智能纪要（示例 Bot）</h3>
+<figure><img src="/diagrams/export/09-minutes-flow.svg" alt="图 7-4 智能纪要泳道" /><figcaption>图 7-4 智能纪要泳道</figcaption></figure>
+<ul>
+<li><code>meeting-scribe</code> Bot：监听群消息，按需或定时生成纪要</li>
+<li>纪要文件持久化至对象存储</li>
+<li>可选：将摘要发回群聊</li>
+</ul>
+<h3 id="s7-5">7.5 对象存储</h3>
+<figure><img src="/diagrams/export/10-storage-poc-target.svg" alt="图 7-5 对象存储 POC 与目标态" /><figcaption>图 7-5 对象存储 POC 与目标态</figcaption></figure>
+<p class="wireframe-ref">界面参考：<a href="/prd/wireframes/group-files.html">本群文件与纪要</a>（US-09）</p>
+<ul>
+<li>统一采用 <strong>S3 兼容对象存储</strong>（SeaweedFS），承载业务文件（纪要、Agent 输出、大文件归档）</li>
+<li>IM 媒体消息纳入同一存储体系（OpenIM 对象存储指向 S3 网关，见 architecture.md STORAGE-001）</li>
+<li>按群组/业务类型划分 bucket 或路径前缀</li>
+</ul>
+<h3 id="s7-6">7.6 可交付功能规格</h3>
+<p>本节将第 7.1–7.5 能力清单展开为<strong>可验收</strong>规格：每条含需求 ID、优先级、主流程、异常与状态。优先级：<strong>P0</strong> = 当前里程碑必须；<strong>P1</strong> = 下一里程碑；<strong>P2</strong> = 增强。</p>
+<h4>7.6.1 群聊（FR-1xx）</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求</th>
+<th>优先级</th>
+<th>前置条件</th>
+<th>主流程</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-101</td>
+<td>创建群组</td>
+<td>P0</td>
+<td>用户已登录 OpenIM</td>
+<td>用户填写群名 → 创建 → 成为群管理员</td>
+<td>群出现在会话列表；创建者为管理员</td>
+</tr>
+<tr>
+<td>FR-102</td>
+<td>邀请人类成员</td>
+<td>P0</td>
+<td>操作者为群管理员</td>
+<td>选择用户 → 发送邀请/拉入 → 成员出现在群成员栏</td>
+<td>被邀请用户可收发消息</td>
+</tr>
+<tr>
+<td>FR-103</td>
+<td>实时文本消息</td>
+<td>P0</td>
+<td>用户在群内</td>
+<td>输入 → 发送 → 全员可见（含自己）</td>
+<td>同区域投递 ≤2s（8.2）</td>
+</tr>
+<tr>
+<td>FR-104</td>
+<td>图片/文件消息</td>
+<td>P1</td>
+<td>用户在群内；存储可用</td>
+<td>选择文件 → 上传 → 消息带预览或下载入口</td>
+<td>失败时展示可理解错误，不丢本地已选文件</td>
+</tr>
+<tr>
+<td>FR-105</td>
+<td>会话列表与未读</td>
+<td>P0</td>
+<td>用户已登录</td>
+<td>展示群列表、最后一条摘要、未读角标</td>
+<td>新消息到达后会话排序或未读更新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态：群组</strong></p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>进入条件</th>
+<th>允许操作</th>
+<th>退出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活跃</td>
+<td>创建成功</td>
+<td>发消息、邀人、管理 Bot（管理员）</td>
+<td>解散（本期 P2，见范围外未列则标 P2）</td>
+</tr>
+<tr>
+<td>只读归档</td>
+<td>管理员标记或系统策略（P2）</td>
+<td>仅浏览历史</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>异常（群聊）</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>系统行为</th>
+<th>用户可见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发送失败（网络）</td>
+<td>重试队列或标记失败</td>
+<td>消息旁失败图标 +「重试」</td>
+</tr>
+<tr>
+<td>上传超限</td>
+<td>拒绝上传</td>
+<td>提示大小上限（具体值由部署配置，默认单文件 ≤100MB）</td>
+</tr>
+<tr>
+<td>Token 过期</td>
+<td>跳转或弹窗重新登录</td>
+<td>「登录已过期」</td>
+</tr>
+</tbody>
+</table>
+<h4>7.6.2 Bot 参与（FR-2xx）</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求</th>
+<th>优先级</th>
+<th>前置条件</th>
+<th>主流程</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-201</td>
+<td>Bot 入群</td>
+<td>P0</td>
+<td>群管理员；Bot 已在 DiOS 注册</td>
+<td>管理员选择 Bot → 确认入群 → Bot 出现在成员栏（AI 标识）</td>
+<td>成员可 <code>@</code> 该 Bot（<code>mention</code> 策略）</td>
+</tr>
+<tr>
+<td>FR-202</td>
+<td><code>@</code> 触发回复</td>
+<td>P0</td>
+<td>Bot 在群内；策略为 <code>mention</code></td>
+<td>成员 <code>@</code> Bot 并发送 → im-bridge 路由 → DiAgent 流式回复入群</td>
+<td>首字 ≤30s；回复显示 Bot 名称与头像</td>
+</tr>
+<tr>
+<td>FR-203</td>
+<td><code>listen_all</code> 旁听</td>
+<td>P1</td>
+<td>Bot 配置 <code>listen_all</code>；管理员拉入</td>
+<td>群内消息经 webhook 推送（无需 <code>@</code>）</td>
+<td>不阻塞人类发消息；旁听 Bot 默认不在每条消息下回复</td>
+</tr>
+<tr>
+<td>FR-204</td>
+<td>Bot 离群</td>
+<td>P1</td>
+<td>群管理员</td>
+<td>移除 Bot → 不再接收事件</td>
+<td>后续 <code>@</code> 提示 Bot 不在群内</td>
+</tr>
+<tr>
+<td>FR-205</td>
+<td>多 Bot 同群</td>
+<td>P1</td>
+<td>单群 Bot ≤5</td>
+<td>成员 <code>@</code> 指定 Bot → 仅被 <code>@ 的 Bot 处理该条 | 同时</code>@` 多个 Bot 时并行处理，回复分条展示</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态：Bot 在群内的运行态（产品可见）</strong></p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>用户可见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>就绪</td>
+<td>DiAgent 可接收事件</td>
+<td>成员栏正常显示</td>
+</tr>
+<tr>
+<td>思考中</td>
+<td>已触发推理未首字</td>
+<td>输入区上方或消息区「Bot 正在输入…」（流式）</td>
+</tr>
+<tr>
+<td>不可用</td>
+<td>LLM/Agent 故障</td>
+<td>群内置灰文案 + 建议稍后重试；见 11.3</td>
+</tr>
+<tr>
+<td>已离群</td>
+<td>被移除</td>
+<td>成员栏不显示</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上下文组装（im-bridge，可验收）</strong></p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mention</code> 默认上下文</td>
+<td>触发消息 + 同群向前 <strong>50 条</strong>文本消息或 <strong>24 小时</strong>内消息（取较少者）</td>
+</tr>
+<tr>
+<td>含媒体</td>
+<td>默认仅传递文本与文件名/类型；图片内容不进 LLM，除非 Agent 配置视觉 Skill（P2）</td>
+</tr>
+<tr>
+<td>并发</td>
+<td>同一 Bot 对同一群排队处理；新 <code>@</code> 在上一任务完成后处理，或配置最大并行 1（M2）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>异常（Bot）</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>系统行为</th>
+<th>用户可见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Webhook 处理失败</td>
+<td>不阻塞 OpenIM 发消息；记录日志</td>
+<td>无感知（人类消息正常）</td>
+</tr>
+<tr>
+<td>LLM 超时（&gt;30s 无首字）</td>
+<td>终止本次推理</td>
+<td>「助手暂时无响应，请稍后重试」</td>
+</tr>
+<tr>
+<td>Bot 未在群内被 <code>@</code></td>
+<td>忽略</td>
+<td>无回复</td>
+</tr>
+<tr>
+<td>内容审核拦截</td>
+<td>不发送违规段</td>
+<td>「内容未通过审核」替代回复</td>
+</tr>
+</tbody>
+</table>
+<h4>7.6.3 Agent 治理（FR-3xx，DiOS Console）</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求</th>
+<th>优先级</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-301</td>
+<td>创建/编辑 Agent</td>
+<td>P0</td>
+<td>保存后生成唯一 Agent ID；可绑定 OpenIM Bot <code>userID</code></td>
+</tr>
+<tr>
+<td>FR-302</td>
+<td>配置 LLM 端点</td>
+<td>P0</td>
+<td>支持测试连通性；密钥不明文展示</td>
+</tr>
+<tr>
+<td>FR-303</td>
+<td>注册 Skills/MCP</td>
+<td>P1</td>
+<td>列表可启停；运行日志可查看调用失败</td>
+</tr>
+<tr>
+<td>FR-304</td>
+<td>事件订阅</td>
+<td>P0</td>
+<td>可订阅 IM 群消息事件；与 im-bridge 契约一致</td>
+</tr>
+<tr>
+<td>FR-305</td>
+<td>触发策略</td>
+<td>P0</td>
+<td><code>mention</code> / <code>listen_all</code> 二选一写入 Agent metadata</td>
+</tr>
+</tbody>
+</table>
+<h4>7.6.4 智能纪要（FR-4xx）</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求</th>
+<th>优先级</th>
+<th>主流程</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-401</td>
+<td>按需总结</td>
+<td>P1</td>
+<td>成员 <code>@meeting-scribe</code> 或发送约定指令（如「总结」）→ 生成纪要文件</td>
+<td>对象存储存在该群路径下文件；文件名含时间戳</td>
+</tr>
+<tr>
+<td>FR-402</td>
+<td>定时总结</td>
+<td>P2</td>
+<td>Cron 触发 task 模式 Agent</td>
+<td>按配置周期生成；失败写 Agent 日志</td>
+</tr>
+<tr>
+<td>FR-403</td>
+<td>摘要发回群聊</td>
+<td>P1</td>
+<td>配置开启时，纪要完成后发一条群消息摘要</td>
+<td>摘要 ≤2000 字；附文件链接或下载指引</td>
+</tr>
+<tr>
+<td>FR-404</td>
+<td>纪要访问</td>
+<td>P1</td>
+<td>群成员通过客户端或 API 获取本群纪要列表</td>
+<td>仅本群命名空间；跨群不可见</td>
+</tr>
+</tbody>
+</table>
+<p><strong>异常（纪要）</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讨论过短（少于 5 条有效消息）</td>
+<td>回复说明「内容不足，无法生成纪要」</td>
+</tr>
+<tr>
+<td>生成失败</td>
+<td>不发送半成品；日志可查原因</td>
+</tr>
+</tbody>
+</table>
+<h4>7.6.5 对象存储（FR-5xx）</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>IM 媒体</th>
+<th>业务文件</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>POC（M1–M3）</strong></td>
+<td>OpenIM 内置 MinIO</td>
+<td>SeaweedFS S3</td>
+<td>M3 验收以此为准</td>
+</tr>
+<tr>
+<td><strong>目标态</strong></td>
+<td>统一 SeaweedFS（STORAGE-001）</td>
+<td>SeaweedFS S3</td>
+<td>M4 后规划迁移，非 M3 阻塞项</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求</th>
+<th>优先级</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-501</td>
+<td>路径隔离</td>
+<td>P0</td>
+<td>对象键含 <code>group/{groupID}/</code> 前缀；跨群访问拒绝</td>
+</tr>
+<tr>
+<td>FR-502</td>
+<td>纪要写入</td>
+<td>P1</td>
+<td><code>meeting-scribe</code> 写入 <code>.../minutes/</code> 子路径</td>
+</tr>
+<tr>
+<td>FR-503</td>
+<td>下载鉴权</td>
+<td>P1</td>
+<td>仅持有效 OpenIM 会话的用户可下载本群文件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s8">8. 非功能需求</h2>
+<h3 id="s8-1">8.1 部署与扩展</h3>
+<figure><img src="/diagrams/export/14-deploy-topology.svg" alt="图 8-1 私有化部署拓扑" /><figcaption>图 8-1 私有化部署拓扑</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部署</td>
+<td>支持 Docker Compose 私有化部署；架构可扩展至 Kubernetes</td>
+</tr>
+<tr>
+<td>客户端扩展</td>
+<td>通过 OpenIM SDK 扩展，无需修改 IM 层</td>
+</tr>
+<tr>
+<td>Agent 扩展</td>
+<td>通过 DiOS/DiAgent 扩展，无需修改 OS 层</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>S3 兼容 API</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s8-2">8.2 性能与并发</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>目标</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同时在线用户</td>
+<td>≥ 100（单集群基线）</td>
+<td>可通过水平扩展提升</td>
+</tr>
+<tr>
+<td>单群成员数</td>
+<td>≤ 50（含 Bot）</td>
+<td>典型协作群规模</td>
+</tr>
+<tr>
+<td>单群 Bot 数</td>
+<td>≤ 5</td>
+<td>控制 webhook 与推理负载</td>
+</tr>
+<tr>
+<td>消息投递延迟</td>
+<td>IM 层 ≤ 2s（同区域）</td>
+<td>取决于网络与 OpenIM</td>
+</tr>
+<tr>
+<td>Bot 首字回复</td>
+<td>≤ 30s</td>
+<td>含 LLM 推理；流式输出</td>
+</tr>
+<tr>
+<td>Webhook 处理</td>
+<td>异步，不阻塞发消息</td>
+<td><code>failedContinue</code> 策略</td>
+</tr>
+</tbody>
+</table>
+<p>并发模型：OpenIM 负责 IM 连接与消息扇出；im-bridge 无状态、可水平扩展；每个 <code>service</code> Agent 独立 DiAgent 容器，进程隔离。</p>
+<h3 id="s8-3">8.3 安全</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传输加密</td>
+<td>生产环境全链路 HTTPS / WSS</td>
+</tr>
+<tr>
+<td>身份认证</td>
+<td>OpenIM 用户 token；DiOS Console 独立账号；支持 SSO 集成</td>
+</tr>
+<tr>
+<td>密钥管理</td>
+<td>LLM Key、S3 密钥等敏感配置不入库、不下发客户端</td>
+</tr>
+<tr>
+<td>Webhook</td>
+<td>签名校验或共享 secret；限制来源网络</td>
+</tr>
+<tr>
+<td>Agent 隔离</td>
+<td>DiAgent 独立容器；可配置资源配额与网络策略</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>Agent 运行日志；关键操作可审计</td>
+</tr>
+<tr>
+<td>内容安全</td>
+<td>可扩展敏感词与输出审核（插件化）</td>
+</tr>
+</tbody>
+</table>
+<p>群聊内容在服务端可见（OpenIM + Bot 处理链路）；不提供端到端加密（见第 9 节范围外）。</p>
+<h3 id="s8-4">8.4 可用性与运维</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高可用</td>
+<td>核心服务无单点；支持多实例与滚动升级</td>
+</tr>
+<tr>
+<td>数据备份</td>
+<td>支持数据库、对象存储定期备份与恢复</td>
+</tr>
+<tr>
+<td>可观测</td>
+<td>健康检查、结构化日志；可对接 Prometheus/Grafana</td>
+</tr>
+<tr>
+<td>升级</td>
+<td>文档化升级流程，尽量减少停机时间</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s8-5">8.5 兼容性</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览器</td>
+<td>Chrome / Edge / Firefox 最新两个主版本</td>
+</tr>
+<tr>
+<td>客户端平台</td>
+<td>Web；预留 Windows / macOS / Linux / iOS / Android（OpenIM SDK）</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>OpenAI 兼容 API（DeepSeek、通义、vLLM 等）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s11">11. AI 产品需求</h2>
+<p>本节将 Bot/LLM 相关行为产品化，与第 7.6 节配合验收。</p>
+<figure><img src="/diagrams/export/11-ai-failure-tree.svg" alt="图 11-1 AI 失败分支与用户可见文案" /><figcaption>图 11-1 AI 失败分支与用户可见文案</figcaption></figure>
+<h3 id="s11-1">11.1 模型与推理</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>协议</td>
+<td>OpenAI 兼容 Chat Completions；支持流式 <code>stream=true</code></td>
+</tr>
+<tr>
+<td>默认模型</td>
+<td>由 Agent 管理员在 DiOS 为每个 Bot 指定；无全局强制型号</td>
+</tr>
+<tr>
+<td>上下文上限</td>
+<td>遵守模型 context window；im-bridge 裁剪策略见 FR-202 上下文表</td>
+</tr>
+<tr>
+<td>温度与工具</td>
+<td>在 DiOS Agent 配置中设定；聊天客户端不可改</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-2">11.2 成本与配额</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>POC 默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计量维度</td>
+<td>按组织（单租户）累计 Token</td>
+<td>多租户扩展后按租户（范围外暂不实现）</td>
+</tr>
+<tr>
+<td>软上限</td>
+<td>可配置月度 Token 上限（OQ-03）</td>
+<td>达 80% 时 Agent 日志告警；达 100% 时<strong>新推理拒绝</strong>，已有流式不中断</td>
+</tr>
+<tr>
+<td>单群限制</td>
+<td>单群并发 Bot 推理 ≤3</td>
+<td>与单群 Bot ≤5 区分：Bot 可存在但排队</td>
+</tr>
+<tr>
+<td>单用户触发</td>
+<td>无硬限（POC）</td>
+<td>P2 可对单用户 <code>@</code> 频率限流</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-3">11.3 失败、降级与用户可见行为</h3>
+<table>
+<thead>
+<tr>
+<th>失败类型</th>
+<th>系统行为</th>
+<th>群内展示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM 超时（无首字 &gt;30s）</td>
+<td>取消请求；记 Agent 日志</td>
+<td>「助手暂时无响应，请稍后重试」</td>
+</tr>
+<tr>
+<td>LLM 限流/5xx</td>
+<td>重试 1 次（间隔 2s）；仍失败则降级</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>模型不可用</td>
+<td>若配置备用端点则切换；否则失败</td>
+<td>「助手服务维护中」</td>
+</tr>
+<tr>
+<td>输出审核失败</td>
+<td>截断或整段不发送</td>
+<td>「内容未通过审核，请调整提问」</td>
+</tr>
+<tr>
+<td>MCP/Skill 调用失败</td>
+<td>Bot 回复中说明工具不可用；核心问答仍尝试完成</td>
+<td>回复含简短错误说明，不暴露堆栈</td>
+</tr>
+<tr>
+<td>DiAgent 崩溃</td>
+<td>Runtime 重启容器；本次请求失败</td>
+<td>「助手重启中，请重新 @」</td>
+</tr>
+</tbody>
+</table>
+<p>流式输出：首 token 到达后持续更新同一条群消息（或客户端聚合展示），直至 <code>[DONE]</code> 或错误。</p>
+<h3 id="s11-4">11.4 隐私、合规与 <code>listen_all</code></h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据可见性</td>
+<td>群消息经 OpenIM 与 im-bridge 到达 LLM；<strong>非 E2EE</strong>（见第 9 节）</td>
+</tr>
+<tr>
+<td><code>listen_all</code> 告知</td>
+<td>Bot 入群时发送一条系统消息：「XXX 将旁听本群消息用于 YYY」（文案待 OQ-01 定稿）</td>
+</tr>
+<tr>
+<td>旁听范围</td>
+<td>仅当前群；Bot 离群后不再接收新消息</td>
+</tr>
+<tr>
+<td>纪要与人审</td>
+<td>完整纪要存对象存储；发回群聊的摘要可配置「需管理员确认」（OQ-02）</td>
+</tr>
+<tr>
+<td>日志</td>
+<td>Prompt/回复摘要写入 Agent 运行日志；<strong>完整 prompt 默认保留 30 天</strong>（可配置）</td>
+</tr>
+<tr>
+<td>退出群聊</td>
+<td>用户退群后不再向该用户推送；历史是否参与下次纪要由产品策略：默认<strong>不包含</strong>退群后消息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-5">11.5 内容与责任</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>免责声明</td>
+<td>Bot 首次在群内回复时附带一行：「AI 生成内容仅供参考，请自行核实。」（仅每群每 Bot 一次）</td>
+</tr>
+<tr>
+<td>敏感操作</td>
+<td>通过 MCP 执行写外部系统、发邮件等：<strong>须在 Skill 层要求确认</strong>（DiOS 配置）；聊天内不二次弹窗（POC）</td>
+</tr>
+<tr>
+<td>幻觉缓解</td>
+<td>鼓励 Bot system prompt 标注不确定性；不提供「引用消息跳转」溯源（P2）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-6">11.6 多 Bot 与仲裁</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单条消息 <code>@</code> 一个 Bot</td>
+<td>仅该 Bot 处理</td>
+</tr>
+<tr>
+<td>单条消息 <code>@</code> 多个 Bot</td>
+<td>各 Bot 独立推理、独立回复（最多 3 个并发）</td>
+</tr>
+<tr>
+<td>未 <code>@</code> 的 <code>mention</code> Bot</td>
+<td>不响应</td>
+</tr>
+<tr>
+<td><code>listen_all</code> + <code>mention</code> 同群</td>
+<td>旁听 Bot 消费事件但不自动回复；<code>mention</code> Bot 仍按 `@ 响应</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s12">12. 体验与设计规格</h2>
+<h3 id="s12-1">12.1 平台范围与 MVP</h3>
+<figure><img src="/diagrams/export/15-clients-matrix.svg" alt="图 12-2 客户端平台矩阵" /><figcaption>图 12-2 客户端平台矩阵</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>MVP（M1–M4）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web</td>
+<td><strong>P0 交付</strong></td>
+<td>Chrome/Edge/Firefox 最新两版；最小宽度 360px</td>
+</tr>
+<tr>
+<td>Desktop / Mobile</td>
+<td>P2 预留</td>
+<td>基于 OpenIM SDK，与 Web 共享协议；M4 材料可演示占位</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s12-2">12.2 线框与界面清单</h3>
+<table>
+<thead>
+<tr>
+<th>界面</th>
+<th>状态</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线框索引</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/index.html">index.html</a></td>
+</tr>
+<tr>
+<td>登录 / 会话列表</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/login-sessions.html">login-sessions.html</a></td>
+</tr>
+<tr>
+<td>建群 / 邀请成员</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/create-invite-group.html">create-invite-group.html</a></td>
+</tr>
+<tr>
+<td>群聊（成功态）</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/chat-with-bots.html">chat-with-bots.html</a></td>
+</tr>
+<tr>
+<td>群聊 UI 状态变体</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/chat-states.html">chat-states.html</a></td>
+</tr>
+<tr>
+<td>拉 Bot 入群</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/invite-bot.html">invite-bot.html</a></td>
+</tr>
+<tr>
+<td>本群文件 / 纪要列表</td>
+<td>已有</td>
+<td><a href="/prd/wireframes/group-files.html">group-files.html</a></td>
+</tr>
+<tr>
+<td>DiOS Console（Agent 配置）</td>
+<td>外部产品</td>
+<td>使用 vendor DiOS 界面，不在此重复线框</td>
+</tr>
+</tbody>
+</table>
+<p>群聊线框必须体现的要素：Bot 在成员栏有 <strong>AI 角标</strong>；Bot 消息与人类消息<strong>左右或样式区分</strong>；输入框支持 <code>@</code> 弹出成员列表（含 Bot）。</p>
+<h3 id="s12-3">12.3 状态与反馈（必实现）</h3>
+<figure><img src="/diagrams/export/13-ui-states.svg" alt="图 12-1 客户端 UI 状态汇总" /><figcaption>图 12-1 客户端 UI 状态汇总</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>触发</th>
+<th>UI 要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加载历史</td>
+<td>进入群聊</td>
+<td>消息区骨架屏或 Spinner，≤3s 无数据则提示重试</td>
+</tr>
+<tr>
+<td>发送中</td>
+<td>点击发送</td>
+<td>消息乐观展示；失败可重试</td>
+</tr>
+<tr>
+<td>Bot 思考中</td>
+<td>已触发推理</td>
+<td>「XXX 正在输入…」或打字动画</td>
+</tr>
+<tr>
+<td>流式回复</td>
+<td>首 token 后</td>
+<td>同条气泡持续增长；支持中途停止（P2）</td>
+</tr>
+<tr>
+<td>空群</td>
+<td>无消息</td>
+<td>占位文案「发送消息开始协作」</td>
+</tr>
+<tr>
+<td>无 Bot</td>
+<td>群内无 Bot</td>
+<td>管理员可见「添加 Bot」入口（P1）</td>
+</tr>
+<tr>
+<td>网络断开</td>
+<td>离线</td>
+<td>顶部条「连接已断开，正在重连…」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s12-4">12.4 无障碍与文案</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无障碍（POC 基线）</td>
+<td>焦点可见；按钮具备 <code>aria-label</code>；消息列表支持键盘滚动</td>
+</tr>
+<tr>
+<td>对比度</td>
+<td>正文与背景对比度 ≥4.5:1</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>默认简体中文；错误与系统消息简洁、无错误码裸露</td>
+</tr>
+<tr>
+<td>Bot 命名</td>
+<td>显示名由 DiOS 配置；<code>userID</code> 不对最终用户展示</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s12-5">12.5 错误文案规范（摘录）</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>文案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发送失败</td>
+<td>发送失败，点击重试</td>
+</tr>
+<tr>
+<td>登录过期</td>
+<td>登录已过期，请重新登录</td>
+</tr>
+<tr>
+<td>Bot 超时</td>
+<td>助手暂时无响应，请稍后重试</td>
+</tr>
+<tr>
+<td>审核失败</td>
+<td>内容未通过审核，请调整提问</td>
+</tr>
+<tr>
+<td>文件过大</td>
+<td>文件超过大小限制（{limit}）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s9">9. 范围外</h2>
+<p>本产品<strong>明确不包含</strong>以下能力：</p>
+<ul>
+<li>自研 IM 协议或中间件</li>
+<li>独立 AI 微服务（Bot 即 Agent，不另建 ai-service）</li>
+<li>聊天客户端内嵌 Agent 管理（Agent 管理统一在 DiOS Console）</li>
+<li>端到端加密（E2EE）</li>
+<li>联邦或跨组织 IM</li>
+<li>聊天 App 与 DiOS Console 合并为单一应用</li>
+</ul>
+<h2 id="s10">10. 里程碑</h2>
+<p>实现分期见项目计划；产品需求以本文第 1–9 节为准。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>项目骨架、Compose 编排、占位服务、文档</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>OpenIM 与 Web 聊天联通</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>im-bridge、DiOS、单 Bot <code>@</code> 回复</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>纪要 Bot、SeaweedFS 持久化</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Demo、用户手册、介绍材料</td>
+</tr>
+</tbody>
+</table>    </div>
+  </article>
+</body>
+</html>

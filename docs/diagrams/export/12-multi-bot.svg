@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" fill="none">
+
+  <rect width="920" height="400" fill="#FAFBFC"/>
+  <text x="460" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 11-2 &#21516;&#32676;&#22810; Bot &#20210;&#35009;&#65288;US-12 / &#167;11.6&#65289;</text>
+  <rect x="60" y="70" width="800" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="80" y="100" font-family="system-ui,sans-serif" font-size="13" fill="#1E40AF">&#29579;&#20116;&#65306;@&#21161;&#25163; @&#32763;&#35793; &#35831;&#25226;&#19978;&#21477;&#35793;&#25104;&#33521;&#25991;</text>
+  <path d="M460 118 L200 160" stroke="#8B5CF6" stroke-width="1.5"/><path d="M460 118 L460 160" stroke="#8B5CF6" stroke-width="1.5"/><path d="M460 118 L720 160" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="80" y="160" width="240" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="200" y="192" text-anchor="middle" font-size="13" font-weight="600" fill="#5B21B6">&#21161;&#25163; Bot</text>
+  <text x="200" y="214" text-anchor="middle" font-size="10" fill="#64748B">&#29420;&#31435;&#25512;&#29702;</text>
+  <text x="200" y="240" text-anchor="middle" font-size="11" fill="#4C1D95">&#24453;&#21150;&#21015;&#34920;&#22238;&#22797;&#8230;</text>
+  <rect x="340" y="160" width="240" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="460" y="192" text-anchor="middle" font-size="13" font-weight="600" fill="#5B21B6">&#32763;&#35793; Bot</text>
+  <text x="460" y="240" text-anchor="middle" font-size="11" fill="#4C1D95">Friday review at 2pm…</text>
+  <rect x="600" y="160" width="240" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-dasharray="5 3"/>
+  <text x="720" y="192" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">&#32426;&#35201; Bot</text>
+  <text x="720" y="220" text-anchor="middle" font-size="10" fill="#64748B">listen_all</text>
+  <text x="720" y="242" text-anchor="middle" font-size="10" fill="#059669">&#20165;&#26049;&#21548;&#65292;&#19981;&#33258;&#21160;&#22238;&#22797;</text>
+  <rect x="120" y="300" width="680" height="72" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="460" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">&#35268;&#21017;</text>
+  <text x="460" y="348" text-anchor="middle" font-size="10" fill="#78350F">&#34987; @ &#30340; Bot &#25165;&#22238;&#22797;&#65307;&#26368;&#22810; 3 &#36335;&#24182;&#21457;&#65307;mention Bot &#23545;&#26410; @ &#28040;&#24687;&#27785;&#40664;</text>
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" fill="none">
+
+  <rect width="960" height="480" fill="#FAFBFC"/>
+  <text x="480" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 7-4 &#26234;&#33021;&#32426;&#35201;&#27891;&#36947;&#65288;US-08 / &#36335;&#24452; D&#65289;</text>
+  <text x="24" y="70" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#64748B">&#27891;&#36947;</text>
+  <rect x="24" y="80" width="912" height="56" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="40" y="112" font-family="system-ui,sans-serif" font-size="11" font-weight="600">&#25104;&#21592;</text>
+  <rect x="180" y="92" width="120" height="32" rx="6" fill="#FFF" stroke="#CBD5E1"/><text x="240" y="112" text-anchor="middle" font-size="10">&#32676;&#20869;&#35752;&#35770;</text>
+  <rect x="320" y="92" width="140" height="32" rx="6" fill="#D1FAE5" stroke="#34D399"/><text x="390" y="112" text-anchor="middle" font-size="10">@&#32426;&#35201; / &#24635;&#32467;</text>
+  <rect x="24" y="136" width="912" height="56" fill="#F0FDF4" stroke="#E2E8F0"/>
+  <text x="40" y="168" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#047857">&#32426;&#35201; Bot</text>
+  <rect x="180" y="148" width="200" height="32" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/><text x="280" y="168" text-anchor="middle" font-size="10">listen_all &#26049;&#21548;&#35760;&#24405;</text>
+  <rect x="400" y="148" width="160" height="32" rx="6" fill="#ECFDF5" stroke="#34D399"/><text x="480" y="168" text-anchor="middle" font-size="10">&#29983;&#25104;&#32426;&#35201;</text>
+  <rect x="24" y="192" width="912" height="56" fill="#EFF6FF" stroke="#E2E8F0"/>
+  <text x="40" y="224" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">im-bridge</text>
+  <rect x="400" y="204" width="180" height="32" rx="6" fill="#DBEAFE" stroke="#93C5FD"/><text x="490" y="224" text-anchor="middle" font-size="10">&#36335;&#30001;&#20107;&#20214; &#183; &#20889;&#23384;&#20648;</text>
+  <rect x="24" y="248" width="912" height="56" fill="#F5F3FF" stroke="#E2E8F0"/>
+  <text x="40" y="280" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#6D28D9">DiAgent</text>
+  <rect x="400" y="260" width="160" height="32" rx="6" fill="#EDE9FE" stroke="#C4B5FD"/><text x="480" y="280" text-anchor="middle" font-size="10">task / service</text>
+  <rect x="24" y="304" width="912" height="56" fill="#ECFDF5" stroke="#E2E8F0"/>
+  <text x="40" y="336" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#047857">SeaweedFS</text>
+  <rect x="580" y="316" width="200" height="32" rx="6" fill="#D1FAE5" stroke="#34D399"/><text x="680" y="336" text-anchor="middle" font-size="10">group/.../minutes/</text>
+  <rect x="24" y="368" width="912" height="56" fill="#FFFBEB" stroke="#E2E8F0"/>
+  <text x="40" y="400" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#92400E">&#21487;&#36873;</text>
+  <rect x="580" y="380" width="200" height="32" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-dasharray="4 3"/><text x="680" y="400" text-anchor="middle" font-size="10">&#25688;&#35201;&#21457;&#22238;&#32676;&#32842;</text>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94A3B8"/></marker></defs>
+  <path d="M300 108 L400 108 L400 164" fill="none" stroke="#94A3B8" marker-end="url(#arr)"/>
+  <path d="M560 164 L490 220" fill="none" stroke="#94A3B8" marker-end="url(#arr)"/>
+  <path d="M680 348 L680 396" fill="none" stroke="#94A3B8" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+</svg>

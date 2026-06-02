@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" fill="none">
+
+  <rect width="920" height="400" fill="#FAFBFC"/>
+  <text x="460" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 7-5 &#23545;&#35937;&#23384;&#20648; POC &#19982;&#30446;&#26631;&#24577;&#65288;STORAGE-001&#65289;</text>
+  <rect x="40" y="60" width="400" height="300" rx="14" fill="#FFF" stroke="#F59E0B" stroke-width="2"/>
+  <text x="240" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#B45309">POC (M1–M3)</text>
+  <rect x="60" y="110" width="360" height="72" rx="8" fill="#F0F9FF" stroke="#38BDF8"/>
+  <text x="240" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">OpenIM MinIO</text>
+  <text x="240" y="156" text-anchor="middle" font-size="10" fill="#64748B">IM &#22270;&#29255;/&#35270;&#39057;/&#25991;&#20214;&#28040;&#24687;</text>
+  <rect x="60" y="200" width="360" height="72" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="240" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">SeaweedFS S3</text>
+  <text x="240" y="246" text-anchor="middle" font-size="10" fill="#64748B">&#32426;&#35201; &#183; Agent &#36755;&#20986; &#183; &#22823;&#25991;&#20214;</text>
+  <text x="240" y="330" text-anchor="middle" font-size="10" fill="#78350F">M3 &#39564;&#25910;&#20197;&#27492;&#20026;&#20934;</text>
+  <rect x="480" y="60" width="400" height="300" rx="14" fill="#FFF" stroke="#22C55E" stroke-width="2"/>
+  <text x="680" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#15803D">&#30446;&#26631;&#24577;</text>
+  <rect x="500" y="140" width="360" height="120" rx="8" fill="#ECFDF5" stroke="#22C55E"/>
+  <text x="680" y="180" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">SeaweedFS S3 &#32479;&#19968;</text>
+  <text x="680" y="204" text-anchor="middle" font-size="10" fill="#64748B">IM &#23186;&#20307; + &#19994;&#21153;&#25991;&#20214;</text>
+  <text x="680" y="224" text-anchor="middle" font-size="10" fill="#64748B">group/.../...</text>
+  <path d="M440 210 L480 210" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/></marker></defs>
+  <text x="460" y="210" text-anchor="middle" font-size="10" fill="#64748B">&#36801;&#31227;</text>
+  <text x="680" y="330" text-anchor="middle" font-size="10" fill="#64748B">M4+ &#35268;&#21010;&#65292;&#38750; M3 &#38459;&#22622;</text>
+</svg>

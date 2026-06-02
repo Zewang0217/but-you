@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录与会话列表 — But-You PRD</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <p class="nav-back"><a href="index.html">← 线框索引</a></p>
+  <div class="label">But-You PRD · US-01 / FR-105</div>
+  <div class="row">
+    <div class="col-phone">
+      <p class="sub">1. 登录</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><div class="avatar"></div><div><h1>But-You</h1><p>企业协作</p></div></div>
+        <div class="form">
+          <label>账号</label>
+          <input type="text" value="user@corp.example" readonly />
+          <label>密码</label>
+          <input type="password" value="••••••" readonly />
+          <button class="btn" style="width:100%">登录</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">2. 会话列表</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>消息</h1></div>
+        <ul class="list">
+          <li><div><strong>产品讨论群</strong><br><span>王设计：@助手 把待办列一下</span></div><span class="badge">3</span></li>
+          <li><div><strong>研发同步</strong><br><span>李四：周五联调</span></div></li>
+          <li><div><strong>设计评审</strong><br><span>纪要 Bot 已更新文件</span></div><span class="badge ok">文件</span></li>
+        </ul>
+        <div style="padding:0.75rem 1rem;border-top:1px solid #E2E8F0"><button class="btn secondary" style="width:100%">+ 创建群组</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="anno"><strong>说明：</strong>登录使用 OpenIM token；会话列表展示最后一条摘要与未读角标。Token 过期跳转登录（FR 异常表）。</p>
+</body>
+</html>

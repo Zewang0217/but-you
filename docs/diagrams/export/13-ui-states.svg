@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+
+  <rect width="960" height="420" fill="#FAFBFC"/>
+  <text x="480" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 12-1 &#23458;&#25143;&#31471; UI &#29366;&#24577;&#27719;&#24635;&#65288;&#167;12.3&#65289;</text>
+  <g font-family="system-ui,sans-serif">
+    <rect x="24" y="56" width="210" height="140" rx="10" fill="#FFF" stroke="#E2E8F0"/>
+    <text x="129" y="80" text-anchor="middle" font-size="11" font-weight="600">&#21152;&#36733;&#21382;&#21490;</text>
+    <rect x="44" y="92" width="170" height="8" rx="4" fill="#E2E8F0"/><rect x="44" y="108" width="120" height="8" rx="4" fill="#E2E8F0"/>
+    <text x="129" y="175" text-anchor="middle" font-size="9" fill="#64748B">&#39592;&#26550;&#23631; / Spinner</text>
+    <rect x="254" y="56" width="210" height="140" rx="10" fill="#FFF" stroke="#E2E8F0"/>
+    <text x="359" y="80" text-anchor="middle" font-size="11" font-weight="600">&#21457;&#36865;&#20013;</text>
+    <rect x="274" y="100" width="100" height="28" rx="8" fill="#F1F5F9" opacity="0.7"/>
+    <text x="359" y="175" text-anchor="middle" font-size="9" fill="#64748B">&#20048;&#35266;&#23637;&#31034;</text>
+    <rect x="484" y="56" width="210" height="140" rx="10" fill="#FFF" stroke="#E2E8F0"/>
+    <text x="589" y="80" text-anchor="middle" font-size="11" font-weight="600">Bot &#24605;&#32771;&#20013;</text>
+    <text x="589" y="120" text-anchor="middle" font-size="10" fill="#8B5CF6">&#21161;&#25163;&#27491;&#22312;&#36755;&#20837;&#8230;</text>
+    <rect x="714" y="56" width="210" height="140" rx="10" fill="#FFF" stroke="#C4B5FD"/>
+    <text x="819" y="80" text-anchor="middle" font-size="11" font-weight="600">&#27969;&#24335;&#22238;&#22797;</text>
+    <rect x="734" y="100" width="170" height="40" rx="8" fill="#F5F3FF"/>
+    <text x="744" y="122" font-size="10" fill="#5B21B6">1. … 2. …</text>
+    <rect x="24" y="216" width="210" height="140" rx="10" fill="#FFF" stroke="#E2E8F0"/>
+    <text x="129" y="240" text-anchor="middle" font-size="11" font-weight="600">&#31354;&#32676;</text>
+    <text x="129" y="290" text-anchor="middle" font-size="10" fill="#94A3B8">&#21457;&#36865;&#28040;&#24687;&#24320;&#22987;&#21327;&#20316;</text>
+    <rect x="254" y="216" width="210" height="140" rx="10" fill="#FFF" stroke="#FDE68A"/>
+    <text x="359" y="240" text-anchor="middle" font-size="11" font-weight="600">&#26080; Bot</text>
+    <rect x="274" y="260" width="170" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="359" y="278" text-anchor="middle" font-size="10" fill="#1D4ED8">&#28155;&#21152; Bot</text>
+    <rect x="484" y="216" width="210" height="140" rx="10" fill="#FFF" stroke="#FECACA"/>
+    <text x="589" y="240" text-anchor="middle" font-size="11" font-weight="600">&#26029;&#32593;</text>
+    <rect x="504" y="252" width="170" height="24" rx="4" fill="#FEF2F2"/>
+    <text x="589" y="268" text-anchor="middle" font-size="9" fill="#991B1B">&#36830;&#25509;&#24050;&#26029;&#24320;&#65292;&#27491;&#22312;&#37325;&#36830;&#8230;</text>
+    <rect x="714" y="216" width="210" height="140" rx="10" fill="#FFF" stroke="#FECACA"/>
+    <text x="819" y="240" text-anchor="middle" font-size="11" font-weight="600">Bot &#36229;&#26102;</text>
+    <rect x="734" y="260" width="170" height="36" rx="8" fill="#F1F5F9"/>
+    <text x="744" y="282" font-size="9" fill="#64748B">&#21161;&#25163;&#26242;&#26102;&#26080;&#21709;&#24212;&#8230;</text>
+  </g>
+  <text x="480" y="390" text-anchor="middle" font-size="10" fill="#64748B">&#35814;&#35265;&#32447;&#26694; chat-states.html</text>
+</svg>

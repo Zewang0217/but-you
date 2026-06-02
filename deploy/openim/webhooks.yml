@@ -1,0 +1,31 @@
+# OpenIM Webhook 配置 — 挂载到 openim-server
+# 详见 https://docs.openim.io/restapi/webhooks/introduction
+
+url: http://im-bridge:8100/webhook/openim
+
+beforeSendSingleMsg:
+  enable: false
+  timeout: 5
+  failedContinue: true
+  deniedTypes: []
+
+beforeSendGroupMsg:
+  enable: false
+  timeout: 5
+  failedContinue: true
+  deniedTypes: []
+
+afterSendGroupMsg:
+  enable: true
+  timeout: 10
+  attentionIds: []
+  deniedTypes: []
+
+afterSendSingleMsg:
+  enable: false
+  timeout: 5
+  deniedTypes: []
+
+afterMsgSaveDB:
+  enable: false
+  timeout: 5

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" fill="none">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="920" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFBFC"/><stop offset="1" stop-color="#F0F4F8"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="920" height="520" fill="url(#bg)"/>
+  <text x="460" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#0F172A">&#20856;&#22411;&#22330;&#26223;&#65306;&#20135;&#21697;&#22242;&#38431;&#32676;&#32842; + AI &#25104;&#21592;</text>
+  <text x="460" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#64748B">&#20154;&#31867;&#19982; Bot &#22312;&#21516;&#19968;&#32676;&#32452;&#21327;&#20316;&#65292;Bot &#26159;&#32676;&#25104;&#21592;&#32780;&#38750;&#22806;&#25346;</text>
+  <g filter="url(#shadow)">
+    <rect x="80" y="100" width="520" height="360" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="80" y="100" width="520" height="52" rx="16" fill="#F8FAFC"/>
+    <rect x="80" y="136" width="520" height="16" fill="#F8FAFC"/>
+    <circle cx="108" cy="126" r="14" fill="#38BDF8"/>
+    <text x="132" y="131" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#0F172A">&#20135;&#21697;&#35752;&#35770;&#32676;</text>
+    <text x="132" y="146" font-family="system-ui,sans-serif" font-size="11" fill="#94A3B8">5 &#20154; &#183; 2 &#20010; Bot</text>
+    <circle cx="108" cy="188" r="16" fill="#CBD5E1"/>
+    <text x="108" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#475569">&#26446;</text>
+    <rect x="132" y="172" width="280" height="36" rx="10" fill="#F1F5F9"/>
+    <text x="148" y="195" font-family="system-ui,sans-serif" font-size="13" fill="#334155">&#26412;&#21608;&#38656;&#27714;&#35780;&#23457;&#20960;&#28857;&#24320;&#22987;&#65311;</text>
+    <circle cx="108" cy="248" r="16" fill="#CBD5E1"/>
+    <text x="108" y="253" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#475569">&#29579;</text>
+    <rect x="132" y="228" width="360" height="44" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="148" y="248" font-family="system-ui,sans-serif" font-size="13" fill="#334155">@&#21161;&#25163; &#24110;&#25105;&#25972;&#29702;&#21018;&#25165;&#35752;&#35770;&#30340;&#24453;&#21150;</text>
+    <text x="148" y="264" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#35302;&#21457;&#65306;&#34987; @ &#25165;&#22238;&#22797;</text>
+    <circle cx="108" cy="312" r="16" fill="#8B5CF6"/>
+    <text x="108" y="317" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#FFF">AI</text>
+    <rect x="132" y="292" width="380" height="56" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="148" y="314" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#5B21B6">&#21161;&#25163; Bot</text>
+    <text x="148" y="334" font-family="system-ui,sans-serif" font-size="12" fill="#4C1D95">&#24453;&#21150;&#65306;1. &#21608;&#20116; 14:00 &#35780;&#23457;  2. &#23436;&#21892; PRD &#25991;&#26723;</text>
+    <circle cx="108" cy="388" r="16" fill="#10B981"/>
+    <text x="108" y="393" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#FFF">&#32426;</text>
+    <rect x="132" y="368" width="320" height="44" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="148" y="388" font-family="system-ui,sans-serif" font-size="12" fill="#065F46">&#32426;&#35201; Bot &#27491;&#22312;&#26049;&#21548;&#8230;</text>
+    <text x="148" y="404" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#35302;&#21457;&#65306;listen_all &#183; &#20250;&#21518;&#29983;&#25104;&#32426;&#35201;</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="640" y="100" width="220" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="660" y="128" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#0F172A">&#20154;&#31867;&#25104;&#21592;</text>
+    <text x="660" y="150" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#27491;&#24120;&#32842;&#22825;&#12289;@ Bot</text>
+    <text x="660" y="178" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#7C3AED">&#21161;&#25163; Bot</text>
+    <text x="660" y="198" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#34987; @ &#26102;&#26234;&#33021;&#22238;&#22797;</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="640" y="230" width="220" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="660" y="258" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#059669">&#32426;&#35201; Bot</text>
+    <text x="660" y="280" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#26049;&#21548;&#20840;&#32676;&#65292;&#25353;&#38656;&#24635;&#32467;</text>
+    <text x="660" y="302" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#32426;&#35201;&#23384;&#20837;&#25991;&#20214;&#24211;</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="640" y="360" width="220" height="100" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="660" y="388" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#92400E">&#20135;&#21697;&#35201;&#28857;</text>
+    <text x="660" y="410" font-family="system-ui,sans-serif" font-size="11" fill="#78350F">Bot = &#32676;&#25104;&#21592;</text>
+    <text x="660" y="428" font-family="system-ui,sans-serif" font-size="11" fill="#78350F">&#19981;&#21516; Bot &#19981;&#21516;&#24615;&#26684;</text>
+    <text x="660" y="446" font-family="system-ui,sans-serif" font-size="11" fill="#78350F">&#21644;&#35302;&#21457;&#35268;&#21017;</text>
+  </g>
+</svg>

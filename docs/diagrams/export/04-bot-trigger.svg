@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" fill="none">
+
+  <rect width="920" height="400" fill="#FAFBFC"/>
+  <text x="460" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0F172A">Bot &#35302;&#21457;&#31574;&#30053;&#65306;&#20004;&#31181; Bot&#65292;&#20004;&#31181;&#34892;&#20026;</text>
+  <text x="460" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#64748B">&#20135;&#21697;&#35268;&#21017;&#35828;&#26126;</text>
+  <rect x="40" y="80" width="400" height="280" rx="16" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <rect x="40" y="80" width="400" height="48" rx="16" fill="#EFF6FF"/>
+  <rect x="40" y="112" width="400" height="16" fill="#EFF6FF"/>
+  <text x="240" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1D4ED8">&#21161;&#25163; Bot &#183; @ &#35302;&#21457;</text>
+  <text x="240" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#34987;&#28857;&#21517;&#25165;&#22238;&#24212;</text>
+  <rect x="70" y="170" width="340" height="36" rx="8" fill="#F8FAFC"/>
+  <text x="90" y="193" font-family="system-ui,sans-serif" font-size="12" fill="#94A3B8">&#24352;&#19977;&#65306;&#20170;&#22825;&#22825;&#27668;&#19981;&#38169;</text>
+  <rect x="70" y="216" width="340" height="36" rx="8" fill="#F8FAFC"/>
+  <text x="90" y="239" font-family="system-ui,sans-serif" font-size="12" fill="#94A3B8">&#26446;&#22235;&#65306;&#21704;&#21704;&#21704;</text>
+  <text x="240" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#CBD5E1">Bot &#27785;&#40664;&#65292;&#19981;&#25554;&#35805;</text>
+  <rect x="70" y="284" width="340" height="40" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="90" y="309" font-family="system-ui,sans-serif" font-size="12" fill="#1E40AF">&#29579;&#20116;&#65306;@&#21161;&#25163; &#24110;&#25105;&#32763;&#35793;</text>
+  <text x="240" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#2563EB">Bot &#22238;&#22797;</text>
+  <rect x="480" y="80" width="400" height="280" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="480" y="80" width="400" height="48" rx="16" fill="#ECFDF5"/>
+  <rect x="480" y="112" width="400" height="16" fill="#ECFDF5"/>
+  <text x="680" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#047857">&#32426;&#35201; Bot &#183; &#20840;&#32676;&#26049;&#21548;</text>
+  <text x="680" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">&#19968;&#30452;&#22312;&#21548;&#65292;&#25353;&#38656;&#24635;&#32467;</text>
+  <rect x="510" y="170" width="340" height="36" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="530" y="193" font-family="system-ui,sans-serif" font-size="12" fill="#334155">&#35752;&#35770; A &#26041;&#26696;&#30340;&#21487;&#34892;&#24615;&#8230;</text>
+  <text x="680" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#059669">&#24050;&#35760;&#24405;</text>
+  <rect x="510" y="230" width="340" height="36" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="530" y="253" font-family="system-ui,sans-serif" font-size="12" fill="#334155">&#20915;&#23450;&#21608;&#20116;&#35780;&#23457;&#8230;</text>
+  <text x="680" y="278" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#059669">&#24050;&#35760;&#24405;</text>
+  <rect x="510" y="286" width="340" height="40" rx="8" fill="#D1FAE5" stroke="#34D399"/>
+  <text x="530" y="311" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#065F46">&#29992;&#25143;&#65306;&#24635;&#32467;&#19968;&#19979;&#20170;&#22825;&#35752;&#35770;</text>
+  <text x="680" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#059669">&#36755;&#20986;&#32426;&#35201;&#25991;&#20214;</text>
+  <text x="460" y="382" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#94A3B8">&#37197;&#32622;&#65306;DiOS Console &#35774;&#32622; trigger_mode</text>
+</svg>

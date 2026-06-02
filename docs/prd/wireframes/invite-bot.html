@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拉 Bot 入群 — But-You PRD</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <p class="nav-back"><a href="index.html">← 线框索引</a></p>
+  <div class="label">But-You PRD · US-03 / FR-201</div>
+  <div class="row">
+    <div class="col-phone">
+      <p class="sub">群设置 · 添加 Bot</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>群成员</h1><p>产品讨论群</p></div>
+        <ul class="list">
+          <li><strong>李产品</strong><span>管理员</span></li>
+          <li><strong>王设计</strong><span>成员</span></li>
+          <li><strong>🤖 助手 Bot</strong><span class="badge ai">AI</span></li>
+        </ul>
+        <div style="padding:0.75rem 1rem"><button class="btn" style="width:100%">+ 添加 Bot</button></div>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">选择 Bot</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>选择 Bot</h1></div>
+        <ul class="list">
+          <li><div><strong>助手 Bot</strong><br><span>mention · 通用问答</span></div><button class="btn secondary">添加</button></li>
+          <li><div><strong>纪要 Bot</strong><br><span>listen_all · 旁听总结</span></div><button class="btn secondary">添加</button></li>
+          <li><div><strong>翻译 Bot</strong><br><span>mention</span></div><span>已在群内</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">入群系统消息</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="banner sys">系统：纪要 Bot 将旁听本群消息用于生成会议纪要（listen_all）</div>
+        <div style="padding:1rem;font-size:0.85rem;color:#64748B;text-align:center">… 群聊消息 …</div>
+      </div>
+    </div>
+  </div>
+  <p class="anno"><strong>说明：</strong>仅群管理员可拉入/移出 Bot；<code>listen_all</code> 入群须展示隐私提示（§11.4 / OQ-01）。</p>
+</body>
+</html>

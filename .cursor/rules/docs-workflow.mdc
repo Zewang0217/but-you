@@ -1,0 +1,41 @@
+---
+description: 文档（PRD/配图/线框）修改后的自动构建与生效流程
+globs:
+  - docs/**
+  - scripts/generate-diagrams.py
+  - scripts/render-prd.py
+  - scripts/build-docs.sh
+---
+
+# 文档工作流
+
+修改 `docs/` 或 `scripts/generate-diagrams.py` 后，**Agent 必须自动执行**，无需用户手动运行：
+
+```bash
+./scripts/build-docs.sh
+```
+
+若用户需要浏览器预览，Agent 自行启动或重启：
+
+```bash
+./scripts/preview-docs.sh
+```
+
+## 职责划分
+
+- **Agent**：改内容 → 跑 build → 校验 SVG → 必要时重启 preview → 给用户验收 URL
+- **用户**：只验收内容与功能，不跑构建命令
+
+## 源文件
+
+| 内容 | 维护入口 |
+|------|----------|
+| PRD 正文 | **`docs/prd.md` 唯一源文件**；`docs/prd/index.html` 由 `scripts/render-prd.py` 自动生成，勿手改 |
+| PRD 样式 | `docs/prd/doc.css` |
+| 配图 | `scripts/generate-diagrams.py` → `docs/diagrams/export/*.svg` |
+| 线框 | `docs/prd/wireframes/*.html` |
+
+## 禁止
+
+- 不要留「请手动运行 generate」类说明给用户
+- 不要在 PRD 里写样例/打样/口号化标题

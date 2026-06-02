@@ -1,0 +1,135 @@
+# But-You 全栈编排
+# 用法: cd deploy && docker compose up -d
+# 含 OpenIM: docker compose --profile openim up -d（需先 ./scripts/init.sh）
+
+name: but-you
+
+networks:
+  butyou:
+    driver: bridge
+  openim:
+    driver: bridge
+
+volumes:
+  nanaos-data:
+  seaweedfs-data:
+
+services:
+  # ── SeaweedFS（业务对象存储，S3 兼容）────────────────
+  seaweedfs-master:
+    image: chrislusf/seaweedfs:latest
+    command: master -ip=seaweedfs-master -mdir=/data
+    volumes:
+      - seaweedfs-data:/data
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  seaweedfs-volume:
+    image: chrislusf/seaweedfs:latest
+    command: volume -mserver=seaweedfs-master:9333 -ip=seaweedfs-volume -port=8080 -dir=/data
+    volumes:
+      - seaweedfs-data:/data
+    depends_on:
+      - seaweedfs-master
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  seaweedfs-filer:
+    image: chrislusf/seaweedfs:latest
+    command: >
+      filer -master=seaweedfs-master:9333 -ip=seaweedfs-filer
+      -s3 -s3.port=8333
+    ports:
+      - "${SEAWEEDFS_S3_PORT:-8333}:8333"
+      - "${SEAWEEDFS_FILER_PORT:-8888}:8888"
+    environment:
+      WEED_S3_ACCESS_KEY: ${S3_ACCESS_KEY:-butyou}
+      WEED_S3_SECRET_KEY: ${S3_SECRET_KEY:-butyou-secret}
+    depends_on:
+      - seaweedfs-master
+      - seaweedfs-volume
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  # ── DiOS (NANA-OS) ──────────────────────────────────
+  nanaos-backend:
+    image: ghcr.io/hqit/nana-os/backend:main
+    container_name: nanaos-backend
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../workspace:/workspace
+      - nanaos-data:/data
+    environment:
+      NANAOS_WORKSPACE_ROOT: /workspace
+      NANAOS_HOST_WORKSPACE_ROOT: ${PWD}/../workspace
+      NANAOS_DATABASE_URL: ${NANAOS_DATABASE_URL:-sqlite+aiosqlite:////data/nanaos.db}
+      NANAOS_DIAGENT_IMAGE: ${NANAOS_DIAGENT_IMAGE:-ghcr.io/hqit/diagent/agent-task:latest}
+      NANAOS_DIAGENT_SERVICE_IMAGE: ${NANAOS_DIAGENT_SERVICE_IMAGE:-ghcr.io/hqit/diagent/agent-service:latest}
+    ports:
+      - "${NANAOS_PORT:-8000}:8000"
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  nanaos-frontend:
+    image: ghcr.io/hqit/nana-os/frontend:main
+    container_name: nanaos-console
+    ports:
+      - "${NANAOS_CONSOLE_PORT:-3000}:80"
+    depends_on:
+      - nanaos-backend
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  # ── IM Bridge（OpenIM ↔ DiOS）──────────────────────
+  im-bridge:
+    build:
+      context: ../apps/im-bridge
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        APT_MIRROR: ${APT_MIRROR:-mirrors.tuna.tsinghua.edu.cn}
+    container_name: im-bridge
+    environment:
+      DIOS_API_URL: ${DIOS_API_URL:-http://nanaos-backend:8000}
+      OPENIM_API_URL: ${OPENIM_API_URL:-http://openim-server:10002}
+      OPENIM_SECRET: ${OPENIM_SECRET:-openIM123}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://seaweedfs-filer:8333}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-butyou}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-butyou-secret}
+      S3_BUCKET: ${S3_BUCKET:-butyou-files}
+      S3_REGION: ${S3_REGION:-us-east-1}
+    ports:
+      - "${IM_BRIDGE_PORT:-8100}:8100"
+    depends_on:
+      - nanaos-backend
+      - seaweedfs-filer
+    networks:
+      - butyou
+      - openim
+    restart: unless-stopped
+
+  # ── But-You Web（聊天 UI）──────────────────────────
+  web:
+    build:
+      context: ../web
+      dockerfile: Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    container_name: butyou-web
+    environment:
+      VITE_OPENIM_API_URL: ${VITE_OPENIM_API_URL:-http://127.0.0.1:10002}
+      VITE_OPENIM_WS_URL: ${VITE_OPENIM_WS_URL:-ws://127.0.0.1:10001}
+    ports:
+      - "${WEB_PORT:-5173}:80"
+    networks:
+      - butyou
+    restart: unless-stopped
+
+  # ── OpenIM（profile: openim，需 init submodule）────
+  # 以下服务由 openim-docker 提供，通过 second compose file 引入
+  # 见 deploy/docker-compose.openim.yml

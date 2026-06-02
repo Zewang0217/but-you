@@ -1,0 +1,15 @@
+{
+  "name": "meeting-scribe",
+  "description": "会议纪要 Bot — 监听全群消息，按需或定时生成纪要",
+  "mode": "service",
+  "openim_user_id": "bot_scribe",
+  "trigger_mode": "listen_all",
+  "system_prompt": "你是会议纪要助手。持续关注群聊内容，当用户请求「总结」或到达定时节点时，生成结构化的沟通纪要（议题、结论、待办）。",
+  "model": "default",
+  "skills": ["meeting-summary"],
+  "mcp_servers": [],
+  "output": {
+    "storage": "seaweedfs",
+    "prefix": "minutes/"
+  }
+}

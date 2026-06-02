@@ -1,0 +1,130 @@
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.header h1 {
+  font-size: 1.25rem;
+  color: #38bdf8;
+}
+
+.badge {
+  font-size: 0.7rem;
+  background: #1e3a5f;
+  color: #7dd3fc;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+}
+
+.panel,
+.sidebar {
+  padding: 1.5rem;
+}
+
+.panel {
+  border-right: 1px solid #1e293b;
+}
+
+.sidebar {
+  background: #0c1222;
+}
+
+h2, h3 {
+  margin-bottom: 1rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.config {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.config dt {
+  color: #64748b;
+}
+
+.config dd {
+  font-family: monospace;
+  color: #cbd5e1;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sidebar ul {
+  list-style: none;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.sidebar li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.sidebar a {
+  color: #38bdf8;
+}
+
+@media (max-width: 768px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    border-right: none;
+    border-bottom: 1px solid #1e293b;
+  }
+}

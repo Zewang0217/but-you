@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" fill="none">
+
+  <rect width="920" height="420" fill="#FAFBFC"/>
+  <text x="460" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0F172A">&#22270; 3-1 &#29992;&#25143;&#35282;&#33394;&#19982;&#20351;&#29992;&#30028;&#38754;</text>
+  <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#94A3B8"/></marker></defs>
+  <rect x="48" y="70" width="824" height="100" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="68" y="98" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">But-You &#32842;&#22825;&#23458;&#25143;&#31471;</text>
+  <rect x="68" y="112" width="180" height="48" rx="8" fill="#FFF" stroke="#CBD5E1"/>
+  <text x="158" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">&#26222;&#36890;&#25104;&#21592;</text>
+  <text x="158" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">US-01 / 04 / 07–09</text>
+  <rect x="268" y="112" width="180" height="48" rx="8" fill="#FFF" stroke="#CBD5E1"/>
+  <text x="358" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">&#32676;&#31649;&#29702;&#21592;</text>
+  <text x="358" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">US-02 / 03</text>
+  <rect x="468" y="112" width="180" height="48" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="558" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#92400E">&#31995;&#32479;&#31649;&#29702;&#21592;</text>
+  <text x="558" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">US-11</text>
+  <rect x="48" y="200" width="400" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="68" y="228" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#6D28D9">DiOS Console</text>
+  <rect x="68" y="242" width="360" height="48" rx="8" fill="#FFF" stroke="#C4B5FD"/>
+  <text x="248" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#5B21B6">Agent &#31649;&#29702;&#21592;</text>
+  <text x="248" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">US-05 / 06</text>
+  <rect x="472" y="200" width="400" height="100" rx="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="492" y="228" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#475569">&#26080;&#29420;&#31435; UI</text>
+  <rect x="492" y="242" width="360" height="48" rx="8" fill="#FFF" stroke="#CBD5E1"/>
+  <text x="672" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Bot</text>
+  <text x="672" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#64748B">im-bridge &#20195;&#29702;&#21457;&#28040;&#24687;</text>
+  <path d="M248 160 L248 198" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M672 160 L672 198" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="460" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#64748B">&#32844;&#36131;&#20998;&#31163;&#65306;&#32842;&#22825;&#19982; Agent &#27835;&#29702;&#20998;&#23646;&#19981;&#21516;&#30028;&#38754;</text>
+</svg>

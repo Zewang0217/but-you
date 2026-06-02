@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>群聊 UI 状态变体 — But-You PRD</title>
+  <link rel="stylesheet" href="wireframe.css" />
+  <style>
+    .messages { padding: 0.75rem; min-height: 200px; display: flex; flex-direction: column; gap: 0.5rem; }
+    .skel { height: 10px; background: #E2E8F0; border-radius: 4px; margin: 4px 0; }
+    .bubble { background: #F1F5F9; padding: 0.5rem 0.75rem; border-radius: 12px; font-size: 0.8rem; max-width: 85%; }
+    .bubble.bot { background: #F5F3FF; }
+    .bubble.err { background: #F1F5F9; color: #64748B; border: 1px dashed #CBD5E1; }
+    .typing { font-size: 0.75rem; color: #8B5CF6; padding: 0 1rem 0.5rem; }
+    .input-bar { display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid #E2E8F0; background: #FAFBFC; }
+    .input-bar input { flex: 1; border: 1px solid #E2E8F0; border-radius: 20px; padding: 0.5rem 1rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <p class="nav-back"><a href="index.html">← 线框索引</a> · 对照 <a href="chat-with-bots.html">chat-with-bots</a> 成功态</p>
+  <div class="label">But-You PRD · §12.3 / 图 12-1</div>
+  <div class="row">
+    <div class="col-phone">
+      <p class="sub">加载历史</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>产品讨论群</h1></div>
+        <div class="messages">
+          <div class="skel" style="width:70%"></div>
+          <div class="skel" style="width:50%"></div>
+          <div class="skel" style="width:60%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">Bot 思考中 + 流式</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>产品讨论群</h1></div>
+        <div class="messages">
+          <div class="bubble">@助手 列待办</div>
+          <p class="typing">助手 Bot 正在输入…</p>
+          <div class="bubble bot">1. 周五评审<br>2. 完善…</div>
+        </div>
+        <div class="input-bar"><input readonly placeholder="输入消息…" /><button class="btn">发送</button></div>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">断网 + Bot 超时</p>
+      <div class="phone">
+        <div class="banner warn">连接已断开，正在重连…</div>
+        <div class="header"><h1>产品讨论群</h1></div>
+        <div class="messages">
+          <div class="bubble err">助手暂时无响应，请稍后重试</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="anno"><strong>说明：</strong>发送失败在消息旁显示「重试」；空群显示「发送消息开始协作」；无 Bot 时管理员见「添加 Bot」。</p>
+</body>
+</html>

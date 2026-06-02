@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>But-You — 介绍</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    .slide { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 6rem; border-bottom: 1px solid #1e293b; }
+    h1 { font-size: 3rem; margin-bottom: 1rem; color: #38bdf8; }
+    h2 { font-size: 2rem; margin-bottom: 1.5rem; color: #7dd3fc; }
+    p, li { font-size: 1.25rem; line-height: 1.8; color: #94a3b8; }
+    ul { padding-left: 2rem; margin-top: 1rem; }
+    .tag { display: inline-block; background: #1e3a5f; color: #38bdf8; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; margin: 0.25rem; }
+    .arch { font-family: monospace; background: #1e293b; padding: 1.5rem; border-radius: 8px; white-space: pre; font-size: 0.9rem; line-height: 1.6; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <h1>But-You</h1>
+    <p>多人群聊 AI 协作工具 — 人类与 Bot 同群对话，智能纪要随配随用</p>
+    <div style="margin-top: 1.5rem">
+      <span class="tag">OpenIM</span>
+      <span class="tag">DiOS</span>
+      <span class="tag">DiAgent</span>
+      <span class="tag">SeaweedFS</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>问题</h2>
+    <ul>
+      <li>团队 IM 与 AI 助手割裂，切换成本高</li>
+      <li>Agent 能力难以在群聊场景中编排和治理</li>
+      <li>会议纪要、文件归档缺乏自动化</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>方案</h2>
+    <ul>
+      <li>Bot 作为群成员，@ 即对话</li>
+      <li>DiOS 统一管理 Agent 角色、Skills、LLM</li>
+      <li>纪要 Bot 可监听全群，按需总结</li>
+      <li>OpenIM SDK 支撑未来全平台客户端</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>架构</h2>
+    <div class="arch">客户端 (Web/移动端)
+    ↓ OpenIM SDK
+OpenIM Server
+    ↓ Webhook
+im-bridge (But-You App)
+    ↓ DiOS Event
+DiOS → DiAgent (Bot 运行时)
+    ↓
+SeaweedFS (业务文件)</div>
+  </section>
+
+  <section class="slide">
+    <h2>POC 状态</h2>
+    <p>Skeleton 已就绪，后续里程碑：IM 联通 → Bot 对话 → 纪要 Bot → Demo 完善</p>
+  </section>
+</body>
+</html>

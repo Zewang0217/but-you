@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>群聊界面线框 — But-You PRD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #E2E8F0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .label {
+      font-size: 0.75rem;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .phone {
+      width: 380px;
+      max-width: 100%;
+      background: #FFF;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(15,23,42,.15);
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+    }
+    .status { height: 28px; background: #F8FAFC; }
+    .header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar { width: 36px; height: 36px; border-radius: 10px; background: #38BDF8; }
+    .header h1 { font-size: 1rem; font-weight: 600; }
+    .header p { font-size: 0.7rem; color: #94A3B8; }
+    .members {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.5rem 1rem;
+      background: #FAFBFC;
+      border-bottom: 1px solid #F1F5F9;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .chip.bot { background: #F5F3FF; color: #6D28D9; }
+    .chip.bot.scribe { background: #ECFDF5; color: #047857; }
+    .messages { padding: 1rem; min-height: 320px; display: flex; flex-direction: column; gap: 0.75rem; }
+    .msg { display: flex; gap: 0.5rem; max-width: 90%; }
+    .msg.bot { flex-direction: row; }
+    .msg-av { width: 28px; height: 28px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; font-size: 0.6rem; display: flex; align-items: center; justify-content: center; color: #475569; }
+    .msg-av.ai { background: #8B5CF6; color: #FFF; }
+    .bubble { background: #F1F5F9; padding: 0.5rem 0.75rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; color: #334155; }
+    .bubble.highlight { background: #EFF6FF; border: 1px dashed #93C5FD; }
+    .bubble.bot { background: #F5F3FF; }
+    .name { font-size: 0.65rem; font-weight: 600; color: #64748B; margin-bottom: 0.15rem; }
+    .input-bar {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #E2E8F0;
+      background: #FAFBFC;
+    }
+    .input-bar input {
+      flex: 1;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      background: #FFF;
+    }
+    .input-bar button {
+      background: #2563EB;
+      color: #FFF;
+      border: none;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+    .anno {
+      margin-top: 1.5rem;
+      max-width: 380px;
+      font-size: 0.8rem;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    .anno strong { color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="label">But-You PRD · 群聊界面线框</div>
+  <div class="phone">
+    <div class="status"></div>
+    <div class="header">
+      <div class="avatar"></div>
+      <div>
+        <h1>产品讨论群</h1>
+        <p>5 位成员 · 2 个 Bot</p>
+      </div>
+    </div>
+    <div class="members">
+      <span class="chip">李产品</span>
+      <span class="chip">王设计</span>
+      <span class="chip bot">🤖 助手</span>
+      <span class="chip bot scribe">📋 纪要员</span>
+    </div>
+    <div class="messages">
+      <div class="msg">
+        <div class="msg-av">李</div>
+        <div>
+          <div class="name">李产品</div>
+          <div class="bubble">周五评审 PRD，大家有空吗？</div>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="msg-av">王</div>
+        <div>
+          <div class="name">王设计</div>
+          <div class="bubble highlight">@助手 把刚才的待办列一下</div>
+        </div>
+      </div>
+      <div class="msg bot">
+        <div class="msg-av ai">AI</div>
+        <div>
+          <div class="name">助手 Bot</div>
+          <div class="bubble bot">1. 周五 14:00 评审<br>2. 完善 PRD 文档<br>3. 确认 Bot 触发规则</div>
+        </div>
+      </div>
+    </div>
+    <div class="input-bar">
+      <input type="text" placeholder="输入消息，@ 提及 Bot…" readonly />
+      <button>发送</button>
+    </div>
+  </div>
+  <p class="anno">
+    <strong>说明：</strong>Bot 在成员列表中展示；<code>@</code> 为显式触发方式；Bot 回复与人类消息同处对话流。Agent 配置在 DiOS Console 完成。
+  </p>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" fill="none">
+
+  <rect width="920" height="400" fill="#FAFBFC"/>
+  <text x="460" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0F172A">&#21327;&#20316;&#20027;&#24490;&#29615;&#65306;&#27807;&#36890;&#20026;&#20013;&#24515;&#65292;Bot &#33021;&#21147;&#21487;&#36873;</text>
+  <text x="460" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#64748B">&#38750;&#21333;&#19968;&#36335;&#24452; &#8212; &#34394;&#32447;&#34920;&#31034;&#21487;&#36873;&#20998;&#25903;</text>
+
+  <!-- center hub -->
+  <circle cx="460" cy="200" r="56" fill="#2563EB"/>
+  <text x="460" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#FFF">&#32676;&#20869;</text>
+  <text x="460" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#FFF">&#27807;&#36890;</text>
+
+  <!-- join -->
+  <rect x="60" y="168" width="120" height="64" rx="10" fill="#FFF" stroke="#CBD5E1"/>
+  <text x="120" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#334155">&#21152;&#20837;/&#24314;&#32676;</text>
+  <text x="120" y="212" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">US-01 / 02</text>
+  <path d="M180 200 L402 200" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- human chat -->
+  <rect x="380" y="72" width="160" height="56" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="460" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#334155">&#20154;&#31867;&#20114;&#32842;&#183;&#20256;&#25991;&#20214;</text>
+  <text x="460" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">&#21487;&#19981;&#21547; Bot</text>
+  <path d="M460 128 L460 142" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- @ bot optional -->
+  <rect x="660" y="120" width="150" height="56" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-dasharray="5 3"/>
+  <text x="735" y="144" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">@ &#21161;&#25163;</text>
+  <text x="735" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">US-04 &#21487;&#36873;</text>
+  <path d="M516 175 L650 148" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <!-- scribe optional -->
+  <rect x="660" y="220" width="150" height="56" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-dasharray="5 3"/>
+  <text x="735" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#047857">&#32426;&#35201;&#183;&#25353;&#38656;</text>
+  <text x="735" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">US-08 &#21487;&#36873;</text>
+  <path d="M516 210 L650 248" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <!-- admin config -->
+  <rect x="60" y="280" width="150" height="56" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-dasharray="5 3"/>
+  <text x="135" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#6D28D9">&#37197;&#32622; Bot</text>
+  <text x="135" y="322" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">US-05 / 03</text>
+  <path d="M195 308 L400 230" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <!-- file output optional -->
+  <rect x="380" y="300" width="160" height="56" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-dasharray="5 3"/>
+  <text x="460" y="324" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#92400E">&#25991;&#20214;&#27785;&#28096;</text>
+  <text x="460" y="342" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">US-09 &#21487;&#36873;</text>
+  <path d="M460 256 L460 298" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+</svg>

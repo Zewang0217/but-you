@@ -1,0 +1,7 @@
+# OpenIM 服务 — 与 but-you 主 compose 合并使用
+# 前置: ./scripts/init.sh（克隆 openim-docker）
+# 用法: docker compose -f docker-compose.yml -f docker-compose.openim.yml up -d
+
+include:
+  - path: ./openim/openim-docker/docker-compose.yaml
+    env_file: ./openim/openim-docker/.env

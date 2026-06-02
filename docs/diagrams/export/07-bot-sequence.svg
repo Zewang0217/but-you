@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" fill="none">
+
+  <rect width="960" height="520" fill="#FAFBFC"/>
+  <text x="480" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 7-2 @ &#35302;&#21457; Bot &#22238;&#22797;&#26102;&#24207;&#65288;US-04 / FR-202&#65289;</text>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/></marker></defs>
+  <text x="80" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">&#25104;&#21592;</text>
+  <text x="200" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">web</text>
+  <text x="340" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0369A1">OpenIM</text>
+  <text x="500" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">im-bridge</text>
+  <text x="660" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#6D28D9">DiOS</text>
+  <text x="820" y="68" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#5B21B6">DiAgent</text>
+  <line x1="80" y1="80" x2="80" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="200" y1="80" x2="200" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="340" y1="80" x2="340" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="500" y1="80" x2="500" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="660" y1="80" x2="660" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="820" y1="80" x2="820" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M80 110 L200 110" stroke="#64748B" stroke-width="1.5" marker-end="url(#ar)"/><text x="140" y="104" text-anchor="middle" font-size="10" fill="#64748B">@Bot</text>
+  <path d="M200 130 L340 130" stroke="#64748B" stroke-width="1.5" marker-end="url(#ar)"/><text x="270" y="124" text-anchor="middle" font-size="10" fill="#64748B">&#32676;&#28040;&#24687;</text>
+  <path d="M340 160 L500 160" stroke="#64748B" stroke-width="1.5" marker-end="url(#ar)"/><text x="420" y="154" text-anchor="middle" font-size="10" fill="#64748B">Webhook</text>
+  <path d="M500 190 L660 190" stroke="#64748B" stroke-width="1.5" marker-end="url(#ar)"/><text x="580" y="184" text-anchor="middle" font-size="10" fill="#64748B">Event</text>
+  <path d="M660 220 L820 220" stroke="#64748B" stroke-width="1.5" marker-end="url(#ar)"/><text x="740" y="214" text-anchor="middle" font-size="10" fill="#64748B">&#25512;&#29702;</text>
+  <text x="480" y="250" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#94A3B8">&#32452;&#35013;&#19978;&#19979;&#25991; &#8804;50 &#26465; / 24h</text>
+  <path d="M820 280 L660 280" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#ar)"/><text x="740" y="274" text-anchor="middle" font-size="10" fill="#6D28D9">&#27969;&#24335; chunk</text>
+  <path d="M660 310 L500 310" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M500 340 L340 340" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#ar)"/><text x="420" y="334" text-anchor="middle" font-size="10" fill="#64748B">REST</text>
+  <path d="M340 370 L200 370" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#ar)"/><text x="270" y="364" text-anchor="middle" font-size="10" fill="#64748B">WS</text>
+  <path d="M200 400 L80 400" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#ar)"/><text x="140" y="394" text-anchor="middle" font-size="10" fill="#64748B">&#23637;&#31034;&#22238;&#22797;</text>
+  <rect x="120" y="420" width="720" height="48" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="480" y="442" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#991B1B">&#36229;&#26102; >30s&#65306;&#32456;&#27490;&#25512;&#29702;&#65292;&#32676;&#20869;&#25552;&#31034;&#12300;&#21161;&#25163;&#26242;&#26102;&#26080;&#21709;&#24212;&#12301;</text>
+  <text x="480" y="458" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748B">Webhook &#24322;&#27493;&#65292;&#19981;&#38459;&#22622;&#20154;&#31867;&#21457;&#28040;&#24687;</text>
+</svg>

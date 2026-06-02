@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>建群与邀请 — But-You PRD</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <p class="nav-back"><a href="index.html">← 线框索引</a></p>
+  <div class="label">But-You PRD · US-02 / FR-101、FR-102</div>
+  <div class="row">
+    <div class="col-phone">
+      <p class="sub">创建群组</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>新建群组</h1></div>
+        <div class="form">
+          <label>群名称</label>
+          <input type="text" value="产品讨论群" readonly />
+          <label>群简介（可选）</label>
+          <input type="text" placeholder="协作讨论" readonly />
+          <button class="btn" style="width:100%">创建</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-phone">
+      <p class="sub">邀请成员</p>
+      <div class="phone">
+        <div class="status"></div>
+        <div class="header"><h1>邀请成员</h1><p>产品讨论群</p></div>
+        <ul class="list">
+          <li><strong>王设计</strong><button class="btn secondary">邀请</button></li>
+          <li><strong>李测试</strong><span class="badge ok">已加入</span></li>
+          <li><strong>张后端</strong><button class="btn secondary">邀请</button></li>
+        </ul>
+        <p style="padding:0.75rem 1rem;font-size:0.75rem;color:#64748B">仅群管理员可邀请人类成员</p>
+      </div>
+    </div>
+  </div>
+  <p class="anno"><strong>说明：</strong>建群者默认为群管理员；创建成功后群出现在会话列表顶部。</p>
+</body>
+</html>

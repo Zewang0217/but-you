@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+
+  <rect width="800" height="480" fill="#FAFBFC"/>
+  <text x="400" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0F172A">&#22270; 11-1 AI &#22833;&#36133;&#20998;&#25903;&#19982;&#29992;&#25143;&#21487;&#35265;&#25991;&#26696;&#65288;&#167;11.3&#65289;</text>
+  <rect x="320" y="50" width="160" height="40" rx="8" fill="#2563EB"/>
+  <text x="400" y="76" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#FFF">Bot &#25512;&#29702;</text>
+  <rect x="80" y="120" width="200" height="56" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="180" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">&#36229;&#26102; >30s</text>
+  <text x="180" y="162" text-anchor="middle" font-size="9" fill="#64748B">&#21161;&#25163;&#26242;&#26102;&#26080;&#21709;&#24212;&#8230;</text>
+  <rect x="300" y="120" width="200" height="56" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="400" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">LLM 5xx</text>
+  <text x="400" y="162" text-anchor="middle" font-size="9" fill="#64748B">&#37325;&#35797; 1 &#27425; &#8594; &#21516;&#19978;</text>
+  <rect x="520" y="120" width="200" height="56" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="620" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">&#27169;&#22411;&#19981;&#21487;&#29992;</text>
+  <text x="620" y="162" text-anchor="middle" font-size="9" fill="#64748B">&#21161;&#25163;&#26381;&#21153;&#32500;&#25252;&#20013;</text>
+  <rect x="180" y="220" width="200" height="56" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="280" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">&#36755;&#20986;&#23457;&#26680;&#22833;&#36133;</text>
+  <text x="280" y="262" text-anchor="middle" font-size="9" fill="#64748B">&#20869;&#23481;&#26410;&#36890;&#36807;&#23457;&#26680;&#8230;</text>
+  <rect x="420" y="220" width="200" height="56" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="520" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">MCP/Skill &#22833;&#36133;</text>
+  <text x="520" y="262" text-anchor="middle" font-size="9" fill="#64748B">&#22238;&#22797;&#20013;&#35828;&#26126;&#24037;&#20855;&#19981;&#21487;&#29992;</text>
+  <rect x="300" y="320" width="200" height="56" rx="8" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="400" y="344" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">DiAgent &#23849;&#28291;</text>
+  <text x="400" y="362" text-anchor="middle" font-size="9" fill="#64748B">&#35831;&#37325;&#26032; @</text>
+  <rect x="280" y="400" width="240" height="48" rx="8" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="400" y="430" text-anchor="middle" font-size="11" fill="#166534">&#25104;&#21151;&#65306;&#27969;&#24335;&#36755;&#20986;&#33267;&#23436;&#25104;</text>
+  <line x1="400" y1="90" x2="180" y2="118" stroke="#CBD5E1"/><line x1="400" y1="90" x2="400" y2="118" stroke="#CBD5E1"/><line x1="400" y1="90" x2="620" y2="118" stroke="#CBD5E1"/>
+  <line x1="400" y1="90" x2="280" y2="218" stroke="#CBD5E1"/><line x1="400" y1="90" x2="520" y2="218" stroke="#CBD5E1"/><line x1="400" y1="90" x2="400" y2="318" stroke="#CBD5E1"/>
+</svg>

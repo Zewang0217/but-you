@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>But-You — 用户手册</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; line-height: 1.7; color: #334155; }
+    h1 { color: #0f172a; border-bottom: 2px solid #38bdf8; padding-bottom: 0.5rem; }
+    h2 { color: #1e40af; margin-top: 2rem; }
+    code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    .note { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>But-You 用户手册</h1>
+  <p>POC 版本 — 文档随功能迭代更新</p>
+
+  <h2>1. 快速启动</h2>
+  <pre>cp deploy/.env.example deploy/.env
+# 编辑 deploy/.env 填入 LLM API Key 等
+./scripts/init.sh
+cd deploy && docker compose up -d</pre>
+
+  <h2>2. 访问地址</h2>
+  <ul>
+    <li><strong>聊天界面</strong>：<code>http://localhost:5173</code></li>
+    <li><strong>Agent 管理（DiOS Console）</strong>：<code>http://localhost:3000</code></li>
+    <li><strong>im-bridge API 文档</strong>：<code>http://localhost:8100/docs</code></li>
+  </ul>
+
+  <h2>3. 创建 Bot</h2>
+  <ol>
+    <li>打开 DiOS Console（:3000）</li>
+    <li>添加 LLM 端点（OpenAI 兼容 API）</li>
+    <li>创建 Agent，设置角色提示词、Skills</li>
+    <li>配置触发模式：<code>mention</code>（默认）或 <code>listen_all</code></li>
+    <li>将 Bot 的 OpenIM userID 与 Agent 绑定（im-bridge 配置）</li>
+  </ol>
+
+  <h2>4. 群聊中使用 Bot</h2>
+  <ul>
+    <li><strong>@ 触发</strong>：在群里 @Bot 名称发送消息，Bot 会回复</li>
+    <li><strong>纪要 Bot</strong>：监听全群消息，可发送「总结」或等待定时任务</li>
+  </ul>
+
+  <div class="note">
+    <strong>管理 vs 聊天</strong>：Agent 配置在 DiOS Console；日常聊天在 But-You Web 界面。
+  </div>
+
+  <h2>5. 文件存储</h2>
+  <p>群聊图片/视频由 OpenIM 处理；纪要 PDF、Agent 输出等业务文件存储在 SeaweedFS（S3 兼容）。</p>
+
+  <h2>6. 故障排查</h2>
+  <ul>
+    <li>OpenIM 启动慢：首次拉镜像需 1–3 分钟，等待 healthcheck 通过</li>
+    <li>Bot 无回复：检查 DiOS Agent 是否 running、LLM 端点是否可用</li>
+    <li>Webhook 未触发：确认 <code>deploy/openim/webhooks.yml</code> 中 URL 指向 im-bridge</li>
+  </ul>
+</body>
+</html>
