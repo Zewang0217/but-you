@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { formatSessionTime } from "../lib/formatTime";
 import { useTranslation } from "../context/I18nProvider";
 import type { SessionRow } from "../types/chat";
@@ -55,18 +56,10 @@ export function SessionList({
           aria-label={t("session.createGroup")}
           onClick={() => onShowCreate(true)}
         >
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-            <path
-              d="M12 5v14M5 12h14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Plus size={18} strokeWidth={2} aria-hidden />
         </button>
       </header>
-      {info && <p className="info-banner row">{info}</p>}
+      {info && <p className="info-banner row list-panel-banner">{info}</p>}
       {showCreateGroup && (
         <div className="create-group-bar">
           <input

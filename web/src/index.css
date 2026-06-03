@@ -190,6 +190,9 @@ html[data-theme="light"] {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  align-self: stretch;
+  overflow: hidden;
   background: var(--list-bg);
   border-right: 1px solid var(--list-border);
 }
@@ -214,6 +217,22 @@ html[data-theme="light"] {
 
 .list-head .search-input {
   padding: 0 12px;
+  border: none;
+  background: var(--search-bg);
+}
+
+.list-head .search-input:focus {
+  box-shadow: none;
+  background: var(--input-bg);
+}
+
+.list-head .icon-btn {
+  border: none;
+  background: transparent;
+}
+
+.list-head .icon-btn:hover {
+  background: var(--list-hover);
 }
 
 .search-input {
@@ -1240,25 +1259,34 @@ button.theme-segment-btn {
 
 .session-list {
   list-style: none;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  padding: 6px 0;
+  margin: 0;
+}
+
+.session-list:not(:hover) {
+  scrollbar-width: none;
+}
+
+.session-list:not(:hover)::-webkit-scrollbar {
+  display: none;
 }
 
 .session-item {
-  width: 100%;
+  width: calc(100% - 12px);
+  margin: 0 6px;
   text-align: left;
   background: transparent;
   color: inherit;
   border: none;
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -1272,8 +1300,8 @@ button.theme-segment-btn {
 }
 
 .session-avatar {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
   background: var(--accent-avatar);
   color: #fff;
@@ -1448,7 +1476,13 @@ button.theme-segment-btn {
   display: flex;
   flex-direction: row;
   min-width: 0;
+  min-height: 0;
   overflow: hidden;
+}
+
+.shell-body > .list-panel,
+.shell-body > .chat-panel {
+  min-height: 0;
 }
 
 .shell-body > .settings-layout {
@@ -1511,7 +1545,7 @@ button.theme-segment-btn {
   height: 18px;
   padding: 0 5px;
   border-radius: var(--radius-full);
-  background: var(--btn-danger);
+  background: var(--accent);
   color: #fff;
   font-size: 0.65rem;
   font-weight: 600;
