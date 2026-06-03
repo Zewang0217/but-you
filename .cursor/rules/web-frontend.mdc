@@ -1,0 +1,27 @@
+---
+description: ButYOU Web 前端实现约定
+globs: web/**/*
+alwaysApply: false
+---
+
+# Web 前端
+
+## 栈与入口
+
+- React + Vite + OpenIM Client SDK；主题 `web/src/lib/theme.ts`，i18n `web/src/lib/i18n.ts` + `I18nProvider`
+- 版本号：`package.json` + `vite.config.ts` 构建自增 `web/.build-number`
+
+## 组件与样式
+
+- 颜色/圆角/间距用 CSS 变量，禁止业务组件写死色值
+- 导航图标：22×22 线型 SVG，`stroke` 统一；专用按钮覆盖全局 `button` 样式（见 `index.css` 中 `button.nav-btn` 等）
+- 登录页外观/语言：`LoginAppearanceMenu`（右上角图标菜单），勿在顶栏复用 `theme-segment` 大条
+
+## 登录与会话
+
+- 登录仅 `loginAccount` + 可选 SSO；`resetToLogin()` 统一清空主壳状态
+- `sdkLogin` 成功后再 `saveSession` / `setScreen('main')`；token 失效须回登录页且无会话列表残留
+
+## 构建
+
+- 大陆/WSL 构建慢时先查 Dockerfile/npm/pip 镜像（见全局 docker 加速规则）

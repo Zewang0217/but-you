@@ -1,0 +1,33 @@
+---
+description: ButYOU 产品级交付与工程规范（全局）
+alwaysApply: true
+---
+
+# 产品级与工程规范
+
+ButYOU 的一切交付按**可上线产品**标准，不是 POC 凑合或临时调试 UI。
+
+## 必须遵守
+
+1. **设计契约**：UI/布局/配色遵循 `docs/design-system.md`，实现以 `web/src/index.css` 为准；偏离须先改文档再改代码。
+2. **i18n**：用户可见文案走 `web/src/locales/`，支持 zh-CN / en-US / auto；禁止硬编码中文/英文（除品牌名 ButYOU）。
+3. **变更流程**：代码/架构变更前说明方案（文件、取舍），取得用户明确认可后再动手；只读调研、排障、回答问题不受限。
+4. **改动范围**：最小正确 diff；不扩 scope、不顺手重构无关代码。
+5. **沟通**：对用户用中文；说明简洁、可验收。
+6. **质量闭环**：`tests/reports/` 与 `tests/cases/` 中的 FAIL/待修复项须认真修复；改完跑 `cd web && npm run build`（涉及 web 时）。
+
+## UI 与体验（反例）
+
+- ❌ 登录/顶栏堆大号分段按钮、调试面板式控件
+- ❌ 技术实现细节当用户文案（如「OpenIM 账号 POC」）
+- ❌ 未实现能力暴露入口（如仅 dev 的注册）
+- ✅ 次要设置：低对比图标 + 下拉菜单等克制交互；主流程（登录、聊天）视觉优先
+
+## 架构锚点
+
+- Web：`web/` · IM Bridge：`apps/im-bridge/` · 架构：`docs/architecture.md`
+- 身份/高校接入等只读架构问题先对齐 IdP + Identity Registry，不各子系统各存一套用户主数据
+
+## 规则沉淀
+
+当从对话中识别到**稳定的**用户习惯、偏好、原则（出现 ≥2 次或用户明确表态如「写进规则」「搞啊」），更新 `.cursor/rules/user-preferences.mdc` 或 `AGENTS.md`，并在当轮告知用户改了什么。
