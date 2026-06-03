@@ -17,7 +17,33 @@ class Settings(BaseSettings):
     s3_bucket: str = "butyou-files"
     s3_region: str = "us-east-1"
 
+    # OAuth2 SSO（未配置或 oauth2_enabled=false 时 Web 不展示 SSO 入口）
+    oauth2_enabled: bool = False
+    oauth2_provider_label: str = "企业 SSO"
+    oauth2_client_id: str = ""
+    oauth2_client_secret: str = ""
+    oauth2_issuer: str = ""
+    oauth2_authorization_endpoint: str = ""
+    oauth2_token_endpoint: str = ""
+    oauth2_userinfo_endpoint: str = ""
+    oauth2_scopes: str = "openid profile email"
+    oauth2_redirect_uri: str = "http://127.0.0.1:8100/auth/sso/callback"
+    oauth2_web_redirect_uri: str = "http://127.0.0.1:5173"
+    oauth2_public_base_url: str = "http://127.0.0.1:8100"
+    oauth2_user_id_claim: str = "sub"
+    oauth2_nickname_claim: str = "name"
+    oauth2_user_id_prefix: str = "sso_"
+
     model_config = {"env_file": ".env", "extra": "ignore"}
+
+    def oauth2_is_ready(self) -> bool:
+        if not self.oauth2_enabled:
+            return False
+        if not self.oauth2_client_id or not self.oauth2_client_secret:
+            return False
+        if self.oauth2_authorization_endpoint and self.oauth2_token_endpoint:
+            return True
+        return bool(self.oauth2_issuer.strip())
 
 
 _settings: Settings | None = None

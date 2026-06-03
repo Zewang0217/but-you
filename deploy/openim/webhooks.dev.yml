@@ -1,0 +1,31 @@
+# 本地开发 Webhook — im-bridge 跑在宿主机时使用（WSL2 / Docker Desktop）
+# 复制: cp deploy/openim/webhooks.dev.yml deploy/openim/openim-docker/config/webhooks.yml
+
+url: http://host.docker.internal:8100/webhook/openim
+
+beforeSendSingleMsg:
+  enable: false
+  timeout: 5
+  failedContinue: true
+  deniedTypes: []
+
+beforeSendGroupMsg:
+  enable: false
+  timeout: 5
+  failedContinue: true
+  deniedTypes: []
+
+afterSendGroupMsg:
+  enable: true
+  timeout: 10
+  attentionIds: []
+  deniedTypes: []
+
+afterSendSingleMsg:
+  enable: false
+  timeout: 5
+  deniedTypes: []
+
+afterMsgSaveDB:
+  enable: false
+  timeout: 5

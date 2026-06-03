@@ -28,6 +28,7 @@ Thumbs.db
 
 # 构建
 web/dist/
+web/.build-number
 *.tsbuildinfo
 
 # OpenIM submodule 数据（体积大）

@@ -16,6 +16,14 @@ cp deploy/openim/webhooks.yml deploy/openim/openim-docker/config/webhooks.yml
 
 - `afterSendGroupMsg` → `http://im-bridge:8100/webhook/openim`
 
+**本地开发**（OpenIM 在 Docker、im-bridge 在宿主机 `8100`）：
+
+```bash
+cp deploy/openim/webhooks.dev.yml deploy/openim/openim-docker/config/webhooks.yml
+docker compose -f docker-compose.yaml restart openim-server   # 在 openim-docker 目录
+./scripts/dev-im-bridge.sh   # but-you 根目录
+```
+
 挂载方式见 `deploy/docker-compose.yml` 中 openim-server 的 volumes。
 
 ## 启动

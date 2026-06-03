@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
+from app.auth import sso as sso_auth
 from app.config import get_settings
 from app.services.storage import ensure_bucket
 from app.webhook import openim as openim_webhook
@@ -38,6 +39,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(openim_webhook.router)
+    app.include_router(sso_auth.router)
 
     @app.get("/health")
     async def health():
