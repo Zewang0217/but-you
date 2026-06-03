@@ -40,7 +40,7 @@
 | TC-WEB-014 | 历史加载 | 进入已有消息的群 | ≤3s 内出现历史或骨架/重试；非永久空白 | M1 / PRD 12.3 |
 | TC-WEB-015 | 发送失败重试 | 断网或 IM 失败后发送 | 乐观气泡显示失败态；可点击重试 | M1 / PRD 12.3 |
 | TC-WEB-016 | Bot 消息样式 | 群内存在 Bot 且收到 Bot 消息 | Bot 气泡与人类区分；显示本地化 Bot 名非裸 `userID` | M2 / PRD 12.2 |
-| TC-WEB-017 | Bot 思考中 | `@bot_assistant` 发送且 bridge+Agent 正常 | 30s 内显示「正在输入」或 Bot 回复；超时显示「助手暂时无响应」 | M2 / PRD 12.3 |
+| TC-WEB-017 | Bot 思考中 | `@bot` 发送且 bridge+Agent 正常 | 30s 内显示「正在输入」或 Bot 回复；超时显示「助手暂时无响应」 | M2 / PRD 12.3 |
 | TC-WEB-018 | 连接横幅 | 断开 WS 或 `conn=failed` | 顶部 `ConnectionBanner` 显示断开/重连文案 | M1 / PRD 12.3 |
 
 ---

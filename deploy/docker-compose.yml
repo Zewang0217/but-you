@@ -1,6 +1,5 @@
-# But-You 全栈编排
-# 用法: cd deploy && docker compose up -d
-# 含 OpenIM: docker compose --profile openim up -d（需先 ./scripts/init.sh）
+# But-You 全栈编排（默认 im-bridge 在容器内，非宿主机 dev 脚本）
+# 用法: ./scripts/init.sh && cd deploy && docker compose -f docker-compose.yml -f docker-compose.openim.yml up -d
 
 name: but-you
 
@@ -9,6 +8,10 @@ networks:
     driver: bridge
   openim:
     driver: bridge
+  # 与 openim-docker 子项目同网（若 OpenIM 在 openim-docker 目录单独起过）
+  openim_stack:
+    external: true
+    name: openim-docker_openim
 
 volumes:
   nanaos-data:
@@ -54,20 +57,47 @@ services:
       - butyou
     restart: unless-stopped
 
-  # ── DiOS (NANA-OS) ──────────────────────────────────
+  # ── DiOS 源码构建（先 ./scripts/sync-dios-src.sh，再 --profile dios-build build）──
+  dios-diagent-service-build:
+    profiles: ["dios-build"]
+    build:
+      context: ../vendor/DiOS/DiAgent
+      dockerfile: docker/agent-service/Dockerfile
+    image: ${DIOS_DIAGENT_SERVICE_IMAGE:-butyou-diagent-service:local}
+
+  dios-diagent-task-build:
+    profiles: ["dios-build"]
+    build:
+      context: ../vendor/DiOS/DiAgent
+      dockerfile: docker/agent-task/Dockerfile
+    image: ${DIOS_DIAGENT_IMAGE:-butyou-diagent-task:local}
+
   nanaos-backend:
-    image: ghcr.io/hqit/nana-os/backend:main
+    build:
+      context: ../vendor/DiOS/backend
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    image: ${DIOS_BACKEND_IMAGE:-butyou-dios-backend:local}
     container_name: nanaos-backend
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ../workspace:/workspace
       - nanaos-data:/data
     environment:
-      NANAOS_WORKSPACE_ROOT: /workspace
-      NANAOS_HOST_WORKSPACE_ROOT: ${PWD}/../workspace
-      NANAOS_DATABASE_URL: ${NANAOS_DATABASE_URL:-sqlite+aiosqlite:////data/nanaos.db}
-      NANAOS_DIAGENT_IMAGE: ${NANAOS_DIAGENT_IMAGE:-ghcr.io/hqit/diagent/agent-task:latest}
-      NANAOS_DIAGENT_SERVICE_IMAGE: ${NANAOS_DIAGENT_SERVICE_IMAGE:-ghcr.io/hqit/diagent/agent-service:latest}
+      DIOS_WORKSPACE_ROOT: /workspace
+      DIOS_HOST_WORKSPACE_ROOT: ${DIOS_HOST_WORKSPACE_ROOT:-${PWD}/../workspace}
+      DIOS_DATABASE_URL: ${DIOS_DATABASE_URL:-sqlite+aiosqlite:////data/dios.db}
+      DIOS_DIAGENT_IMAGE: ${DIOS_DIAGENT_IMAGE:-butyou-diagent-task:local}
+      DIOS_DIAGENT_SERVICE_IMAGE: ${DIOS_DIAGENT_SERVICE_IMAGE:-butyou-diagent-service:local}
+      DIOS_DOCKER_NETWORK: ${DIOS_DOCKER_NETWORK:-but-you_butyou}
+      # 容器内访问 DiAgent 勿走宿主机代理（WSL 常注入 HTTP_PROXY）
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      NO_PROXY: "*"
+      no_proxy: "*"
     ports:
       - "${NANAOS_PORT:-8000}:8000"
     networks:
@@ -75,7 +105,12 @@ services:
     restart: unless-stopped
 
   nanaos-frontend:
-    image: ghcr.io/hqit/nana-os/frontend:main
+    build:
+      context: ../vendor/DiOS/frontend
+      dockerfile: ../../../deploy/dockerfiles/dios-frontend.Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    image: ${DIOS_FRONTEND_IMAGE:-butyou-dios-frontend:local}
     container_name: nanaos-console
     ports:
       - "${NANAOS_CONSOLE_PORT:-3000}:80"
@@ -95,7 +130,18 @@ services:
         APT_MIRROR: ${APT_MIRROR:-mirrors.tuna.tsinghua.edu.cn}
     container_name: im-bridge
     environment:
+      # 避免继承宿主机 HTTP_PROXY，导致访问 openim-server / DiOS 内网 502
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      ALL_PROXY: ""
+      all_proxy: ""
+      NO_PROXY: "localhost,127.0.0.1,minio,etcd,redis,mongo,kafka,openim-server,openim-chat,nanaos-backend,seaweedfs-filer,seaweedfs-master,seaweedfs-volume,172.16.0.0/12,10.0.0.0/8,172.17.0.0/16,172.18.0.0/16,172.20.0.0/16,172.25.0.0/16,172.26.0.0/16"
       DIOS_API_URL: ${DIOS_API_URL:-http://nanaos-backend:8000}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
       OPENIM_API_URL: ${OPENIM_API_URL:-http://openim-server:10002}
       OPENIM_SECRET: ${OPENIM_SECRET:-openIM123}
       S3_ENDPOINT: ${S3_ENDPOINT:-http://seaweedfs-filer:8333}
@@ -126,6 +172,7 @@ services:
     networks:
       - butyou
       - openim
+      - openim_stack
     restart: unless-stopped
 
   # ── But-You Web（聊天 UI）──────────────────────────

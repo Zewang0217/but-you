@@ -1,28 +1,31 @@
 import { translate } from "../lib/i18n";
 
-/** 与 workspace/bots 下 agent.json 的 openim_user_id 对齐 */
-export const BOT_USER_IDS = new Set(["bot_assistant", "bot_scribe"]);
+/** 与 workspace/bots/chat-assistant/agent.json 的 openim_user_id 对齐 */
+export const BOT_USER_ID = "bot";
 
-const BOT_LABEL_KEYS: Record<string, string> = {
-  bot_assistant: "bots.assistant",
-  bot_scribe: "bots.scribe",
+export const BOT_USER_IDS = new Set([BOT_USER_ID]);
+
+/** 邀请面板展示的在线 Bot（OpenIM 已注册、可直邀入群） */
+export type RecommendedInviteBot = {
+  userID: string;
+  /** i18n key under bots.* */
+  descriptionKey: string;
 };
 
+export const RECOMMENDED_INVITE_BOTS: RecommendedInviteBot[] = [
+  { userID: BOT_USER_ID, descriptionKey: "inviteAssistantDesc" },
+];
+
 export function isBotUserId(userId: string | undefined): boolean {
-  return !!userId && BOT_USER_IDS.has(userId);
+  return userId === BOT_USER_ID;
 }
 
-export function botLabel(userId: string, nickname?: string): string {
-  const key = BOT_LABEL_KEYS[userId];
-  if (key) return translate(key);
-  return nickname || translate("bots.fallback");
+export function botLabel(_userId: string, nickname?: string): string {
+  return nickname || translate("bots.label");
 }
 
-/** 消息文本是否 @ 了任一 Bot */
+/** 消息文本是否 @ 了 Bot */
 export function messageMentionsBot(text: string): boolean {
   const lower = text.toLowerCase();
-  for (const id of BOT_USER_IDS) {
-    if (lower.includes(`@${id.toLowerCase()}`)) return true;
-  }
-  return lower.includes("@bot_assistant") || lower.includes("@助手");
+  return lower.includes("@bot") || lower.includes("@助手");
 }

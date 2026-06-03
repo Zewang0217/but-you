@@ -9,7 +9,7 @@ alwaysApply: false
 ## 栈与入口
 
 - React + Vite + OpenIM Client SDK；主题 `web/src/lib/theme.ts`，i18n `web/src/lib/i18n.ts` + `I18nProvider`
-- 版本号：`package.json` + `vite.config.ts` 构建自增 `web/.build-number`
+- 版本号：`package.json` + `vite.config.ts` 构建自增 `web/.build-number`（dev 显示 builddev）
 
 ## 组件与样式
 

@@ -1427,11 +1427,21 @@ button.theme-segment-btn {
 
 .shell .invite-panel {
   margin: 0 16px 12px;
-  padding: 14px 16px;
+  padding: 16px;
   border: 1px solid var(--list-border);
   border-radius: var(--radius-lg);
   background: var(--invite-bg);
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.shell .invite-panel .invite-feedback {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  font-size: 0.85rem;
 }
 
 .shell .invite-panel .create-group-bar {
@@ -1441,11 +1451,98 @@ button.theme-segment-btn {
   margin-bottom: 8px;
 }
 
-.shell .invite-panel h3 {
+.shell .invite-panel h3,
+.shell .invite-panel .invite-section-title {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 0.5rem;
+}
+
+.invite-section {
+  margin-bottom: 0;
+}
+
+.invite-section-bots {
+  padding-bottom: 14px;
+}
+
+.invite-section-search {
+  padding-top: 14px;
+  border-top: 1px solid var(--list-border);
+}
+
+.invite-section-hint {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted, #888);
+}
+
+.invite-bots-list {
+  margin: 0;
+}
+
+.invite-bots-list > li.invite-bot-card {
+  border-bottom: none;
+  padding: 12px 14px;
+}
+
+.invite-bot-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--list-border);
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface, var(--bg));
+}
+
+.invite-bot-card + .invite-bot-card {
+  margin-top: 8px;
+}
+
+.invite-bot-card-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.invite-action {
+  flex-shrink: 0;
+  min-width: 4.5rem;
+}
+
+.invite-status.in-group {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted, #888);
+  white-space: nowrap;
+}
+
+.invite-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.invite-bot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.invite-bot-meta strong {
+  font-weight: 600;
+}
+
+.invite-bot-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted, #888);
 }
 
 .invite-list {

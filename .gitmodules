@@ -1,6 +1,4 @@
 [submodule "vendor/DiOS"]
 	path = vendor/DiOS
 	url = https://github.com/HQIT/DiOS.git
-[submodule "vendor/DiAgent"]
-	path = vendor/DiAgent
-	url = https://github.com/HQIT/DiAgent.git
+	branch = feat/event-subscription-governance-20260418

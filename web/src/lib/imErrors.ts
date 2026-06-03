@@ -10,6 +10,28 @@ const SDK_CODES = {
   10102: "errors.loginStateError",
 } as const;
 
+/** 重复邀请 / 已在群（OpenIM 常返回 mongo insert many 等文案） */
+export function isDuplicateGroupMemberError(err: unknown): boolean {
+  const text = errorText(err).toLowerCase();
+  if (!text) return false;
+  return (
+    text.includes("mongo insert") ||
+    text.includes("already") ||
+    text.includes("duplicate") ||
+    text.includes("已在") ||
+    text.includes("重复")
+  );
+}
+
+function errorText(err: unknown): string {
+  if (err && typeof err === "object") {
+    const o = err as { errMsg?: string; message?: string };
+    return o.errMsg ?? o.message ?? "";
+  }
+  if (err instanceof Error) return err.message;
+  return String(err ?? "");
+}
+
 export function formatImError(err: unknown): string {
   if (err && typeof err === "object") {
     const o = err as { errCode?: number; errMsg?: string; message?: string };

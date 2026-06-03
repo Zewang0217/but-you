@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     debug: bool = False
 
     dios_api_url: str = "http://nanaos-backend:8000"
+    llm_base_url: str = "https://api.deepseek.com/v1"
+    llm_api_key: str = ""
+    llm_model: str = "deepseek-chat"
     openim_api_url: str = "http://openim-server:10002"
     openim_secret: str = "openIM123"
 

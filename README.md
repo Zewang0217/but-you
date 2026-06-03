@@ -29,7 +29,10 @@ SeaweedFS S3           ← 业务文件存储
 - 用例：`tests/cases/`
 - 冒烟：`./tests/scripts/smoke-api.sh`
 - Agent 契约：`.cursor/skills/but-you-qa-regression/SKILL.md`
-- 最近报告：`tests/reports/2026-06-03-retest.md`
+- M1 验收：`tests/reports/2026-06-03-m1-acceptance.md`
+- 最近全量：`tests/reports/2026-06-03-retest-r3.md`
+- Bot 入群：`./scripts/provision-bot.sh`（`GROUP_ID=群ID` 可选）
+- M2 DiOS：`./scripts/sync-dios-src.sh` → `cd deploy && docker compose --profile dios-build build`；`./scripts/seed-dios-m2.sh`；Console **http://127.0.0.1:3000**
 
 ## 快速开始
 
@@ -61,10 +64,9 @@ but-you/
 
 | Bot | OpenIM ID | 触发 | 说明 |
 |-----|-----------|------|------|
-| 通用助手 | `bot_assistant` | @mention | 被 @ 时回复 |
-| 纪要员 | `bot_scribe` | listen_all | 监听全群，生成纪要 |
+| 助手 | `bot` | @mention | 被 `@bot` 时回复 |
 
-配置模板见 `workspace/bots/`。
+配置模板见 `workspace/bots/chat-assistant/`。
 
 ## 存储
 
@@ -77,7 +79,7 @@ but-you/
 ## 里程碑
 
 - [x] M0 Skeleton
-- [ ] M1 IM 联通（OpenIM + Web 聊天）
+- [x] M1 IM 联通（OpenIM + Web 聊天）— 见 [tests/reports/2026-06-03-m1-acceptance.md](tests/reports/2026-06-03-m1-acceptance.md)
 - [ ] M2 Bot 对话（@ 触发 + DiAgent 回复）
 - [ ] M3 纪要 Bot + SeaweedFS 持久化
 - [ ] M4 Demo / 手册 / PPT 完善

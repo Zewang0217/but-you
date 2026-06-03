@@ -1,14 +1,20 @@
 # Vendor 依赖
 
-通过 git submodule 引入 DiOS / DiAgent 源码，便于本地开发与定制。
+DiOS 含嵌套子模块 **DiAgent**（`vendor/DiOS/DiAgent`）。
 
 ```bash
+./scripts/sync-dios-src.sh
+# 或
 git submodule update --init --recursive
 ```
 
-POC 运行时默认使用预构建镜像（`ghcr.io/hqit/nana-os/*`、`ghcr.io/hqit/diagent/*`），无需本地 build vendor。
-
-| 目录 | 仓库 | 用途 |
+| 组件 | 分支 | 说明 |
 |------|------|------|
-| `vendor/DiOS` | HQIT/DiOS | Agent OS 源码参考 |
-| `vendor/DiAgent` | HQIT/DiAgent | Agent 运行时源码参考 |
+| `vendor/DiOS` | `feat/event-subscription-governance-20260418` | 完整 OS：Chat App、Runtime Manager、`/api/os/*` |
+| `vendor/DiOS/DiAgent` | `chore/llm-factory-adjustments` | service + task 镜像源码（含 LLM 流式修复，领先 master 2 提交） |
+
+**部署**：不再使用 `ghcr.io/hqit/nana-os/*` 预构建镜像，在 `deploy/` 下源码构建：
+
+```bash
+cd deploy && docker compose --profile dios-build build && docker compose up -d
+```

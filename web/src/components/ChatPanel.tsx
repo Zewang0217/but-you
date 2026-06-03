@@ -1,7 +1,7 @@
 import { useRef, type RefObject } from "react";
 import type { GroupItem } from "@openim/client-sdk";
 import type { ChatUser } from "../api/openimChat";
-import { isBotUserId, botLabel } from "../config/bots";
+import { RECOMMENDED_INVITE_BOTS, botLabel, isBotUserId } from "../config/bots";
 import { useTranslation } from "../context/I18nProvider";
 import type { ChatMsg, HistoryState } from "../types/chat";
 
@@ -16,7 +16,9 @@ type Props = {
   isGroupAdmin: boolean;
   messages: ChatMsg[];
   draft: string;
+  info: string;
   error: string;
+  groupMemberIds: Set<string>;
   historyState: HistoryState;
   botTyping: string | null;
   showInvite: boolean;
@@ -46,7 +48,9 @@ export function ChatPanel({
   isGroupAdmin,
   messages,
   draft,
+  info,
   error,
+  groupMemberIds,
   historyState,
   botTyping,
   showInvite,
@@ -114,27 +118,83 @@ export function ChatPanel({
 
       {showInvite && isGroupAdmin && (
         <section className="invite-panel">
-          <div className="create-group-bar">
-            <input
-              value={inviteQuery}
-              onChange={(e) => onInviteQuery(e.target.value)}
-              placeholder={t("chat.inviteSearchPlaceholder")}
-              onKeyDown={(e) => e.key === "Enter" && onSearchMembers()}
-            />
-            <button type="button" onClick={onSearchMembers} disabled={busy}>
-              {t("chat.search")}
-            </button>
+          {info && <p className="info-banner invite-feedback">{info}</p>}
+          <div className="invite-section invite-section-bots">
+            <h3 className="invite-section-title">{t("chat.inviteBotsTitle")}</h3>
+            <p className="invite-section-hint">{t("chat.inviteBotsHint")}</p>
+            <ul className="invite-list invite-bots-list">
+              {RECOMMENDED_INVITE_BOTS.map((b) => {
+                const name = botLabel(b.userID);
+                const inGroup = groupMemberIds.has(b.userID);
+                return (
+                  <li key={b.userID} className="invite-bot-card">
+                    <span className="invite-bot-card-main">
+                      <span className="mention-avatar bot" aria-hidden>
+                        {t("chat.ai")}
+                      </span>
+                      <span className="invite-bot-meta">
+                        <strong>{name}</strong>
+                        <span className="invite-bot-desc">
+                          {t(`bots.${b.descriptionKey}`)}
+                        </span>
+                      </span>
+                    </span>
+                    {inGroup ? (
+                      <span className="invite-status in-group">{t("chat.inGroup")}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn-ghost invite-action"
+                        onClick={() =>
+                          onInviteUser({ userID: b.userID, nickname: name })
+                        }
+                        disabled={busy}
+                      >
+                        {busy ? t("chat.inviting") : t("chat.invite")}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <ul className="invite-list">
-            {inviteResults.map((u) => (
-              <li key={u.userID}>
-                <span>{u.nickname || u.userID}</span>
-                <button type="button" className="btn-ghost" onClick={() => onInviteUser(u)} disabled={busy}>
-                  {t("chat.invite")}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="invite-section invite-section-search">
+            <h3 className="invite-section-title">{t("chat.inviteSearchTitle")}</h3>
+            <div className="create-group-bar">
+              <input
+                value={inviteQuery}
+                onChange={(e) => onInviteQuery(e.target.value)}
+                placeholder={t("chat.inviteSearchPlaceholder")}
+                onKeyDown={(e) => e.key === "Enter" && onSearchMembers()}
+              />
+              <button type="button" onClick={onSearchMembers} disabled={busy}>
+                {t("chat.search")}
+              </button>
+            </div>
+            <ul className="invite-list invite-search-list">
+              {inviteResults.map((u) => {
+                const name = u.nickname || u.userID;
+                const inGroup = groupMemberIds.has(u.userID);
+                return (
+                  <li key={u.userID} className="invite-search-row">
+                    <span>{name}</span>
+                    {inGroup ? (
+                      <span className="invite-status in-group">{t("chat.inGroup")}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn-ghost invite-action"
+                        onClick={() => onInviteUser(u)}
+                        disabled={busy}
+                      >
+                        {busy ? t("chat.inviting") : t("chat.invite")}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <button type="button" className="btn-link block" onClick={onCopyInviteLink}>
             {linkCopied ? t("chat.inviteLinkCopied") : t("chat.copyInviteLink")}
           </button>
@@ -170,7 +230,7 @@ export function ChatPanel({
               </p>
             );
           }
-          const label = m.isBot ? `${m.from} ${t("chat.assistantBadge")}` : m.from;
+          const label = m.isBot ? t("chat.assistantBadge") : m.from;
           return (
             <div
               key={m.id}
@@ -188,8 +248,11 @@ export function ChatPanel({
                 >
                   {!m.mine && (
                     <span className="bubble-from">
-                      {m.from}
-                      {m.isBot && <span className="badge-ai">{t("chat.assistantBadge")}</span>}
+                      {m.isBot ? (
+                        <span className="badge-ai">{t("chat.assistantBadge")}</span>
+                      ) : (
+                        m.from
+                      )}
                     </span>
                   )}
                   <span>{m.text}</span>

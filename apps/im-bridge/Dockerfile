@@ -1,7 +1,7 @@
+FROM python:3.12-slim
+
 ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 ARG APT_MIRROR=mirrors.tuna.tsinghua.edu.cn
-
-FROM python:3.12-slim
 
 WORKDIR /app
 

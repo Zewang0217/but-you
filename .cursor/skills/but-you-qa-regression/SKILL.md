@@ -69,11 +69,12 @@ M2 额外：`017`（需 im-bridge + DiAgent）、`006`（SSO）
 | M1 | TC-WEB-001~013 无 fail；API-001/003 pass |
 | M2 | 上 + TC-WEB-017 pass；TC-API-005 pass；Webhook 可达 |
 
-## 已知阻塞（2026-06-03 基线）
+## 已知阻塞（随报告更新）
 
-- `im-bridge` 未启动 → TC-WEB-006、017、API-004/005 标 `blocked`
-- OpenIM 容器 `unhealthy` 但 API 可用 → INFRA-003 记 `warn` 不单独 fail M1
-- 刷新后 token 失效：TC-WEB-004/005 需产品修复后再标 pass
+- **im-bridge 未启** → TC-WEB-017、API-004/005 标 `blocked`（r2 已解除）
+- **SSO 未配置**（`enabled:false`）→ TC-WEB-006 标 `skip`
+- **OpenIM unhealthy** 但 API 可用 → INFRA-003 记 `warn`
+- **Bot 无回复**（Webhook/DiAgent/群内无 `bot` 用户）→ TC-WEB-017 标 `fail`；@ 使用 `@bot`
 
 ## 禁止
 
@@ -85,4 +86,5 @@ M2 额外：`017`（需 im-bridge + DiAgent）、`006`（SSO）
 
 - 用例：[tests/cases/web-ui.md](../../tests/cases/web-ui.md)
 - API：[tests/cases/api-smoke.md](../../tests/cases/api-smoke.md)
-- 最近报告：[tests/reports/2026-06-03-retest.md](../../tests/reports/2026-06-03-retest.md)
+- M1 验收：[tests/reports/2026-06-03-m1-acceptance.md](../../tests/reports/2026-06-03-m1-acceptance.md)
+- 最近全量：[tests/reports/2026-06-03-retest-r3.md](../../tests/reports/2026-06-03-retest-r3.md)

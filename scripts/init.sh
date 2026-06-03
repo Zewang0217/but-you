@@ -6,8 +6,11 @@ cd "$ROOT"
 
 echo "==> But-You 初始化"
 
-# git submodules
-if [ -d .git ]; then
+# DiOS / DiAgent 源码（feat + master，供 deploy 本地构建）
+if [ -x scripts/sync-dios-src.sh ]; then
+  echo "==> 同步 DiOS / DiAgent 源码..."
+  bash scripts/sync-dios-src.sh
+elif [ -d .git ]; then
   echo "==> 更新 git submodules..."
   git submodule update --init --recursive
 fi
@@ -36,15 +39,16 @@ if [ ! -f "$OPENIM_DIR/.env" ]; then
   fi
 fi
 
-# Webhook 配置
+# Webhook 配置（Compose：im-bridge 容器名，勿用 webhooks.dev.yml）
 if [ -f deploy/openim/webhooks.yml ]; then
   mkdir -p "$OPENIM_DIR/config"
   cp deploy/openim/webhooks.yml "$OPENIM_DIR/config/webhooks.yml"
-  echo "==> 已同步 OpenIM webhooks.yml"
+  echo "==> 已同步 OpenIM webhooks.yml → openim-docker/config/"
 fi
 
 echo ""
 echo "初始化完成。下一步："
 echo "  1. 编辑 deploy/.env"
-echo "  2. cd deploy && docker compose up -d"
-echo "  3. 含 OpenIM: docker compose -f docker-compose.yml -f docker-compose.openim.yml up -d"
+echo "  2. cd deploy && docker compose --profile dios-build build"
+echo "  3. cd deploy && docker compose up -d"
+echo "  4. cd deploy && docker compose -f docker-compose.yml -f docker-compose.openim.yml up -d"

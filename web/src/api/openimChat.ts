@@ -1,6 +1,8 @@
 import { formatImError } from "../lib/imErrors";
 import { translate } from "../lib/i18n";
 
+import { CHAT_FETCH_MS } from "../config/timeouts";
+
 const CHAT_API =
   import.meta.env.VITE_OPENIM_CHAT_URL ?? "http://127.0.0.1:10008";
 
@@ -37,13 +39,23 @@ async function post<T>(
     };
     if (chatToken) headers.token = chatToken;
 
-    const res = await fetch(`${CHAT_API}${path}`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    });
-    json = (await res.json()) as ChatResp<T>;
-  } catch {
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), CHAT_FETCH_MS);
+    try {
+      const res = await fetch(`${CHAT_API}${path}`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+        signal: ctrl.signal,
+      });
+      json = (await res.json()) as ChatResp<T>;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  } catch (e) {
+    if (e instanceof Error && e.name === "AbortError") {
+      throw new Error(translate("errors.chatTimeout"));
+    }
     throw new Error(translate("errors.chatUnavailable"));
   }
   if (json.errCode !== 0) {

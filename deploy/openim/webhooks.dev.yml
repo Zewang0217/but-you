@@ -1,7 +1,9 @@
 # 本地开发 Webhook — im-bridge 跑在宿主机时使用（WSL2 / Docker Desktop）
 # 复制: cp deploy/openim/webhooks.dev.yml deploy/openim/openim-docker/config/webhooks.yml
 
-url: http://host.docker.internal:8100/webhook/openim
+# Linux/WSL：容器内 host.docker.internal 常不可用，用 docker0 网关（172.17.0.1）
+# Docker Desktop 可改回 host.docker.internal
+url: http://172.17.0.1:8100/webhook/openim
 
 beforeSendSingleMsg:
   enable: false

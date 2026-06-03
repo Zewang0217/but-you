@@ -15,6 +15,9 @@
 ## 快速执行
 
 ```bash
+# 0. 注册 bot 并拉入测试群（可选 GROUP_ID=xxx）
+./scripts/provision-bot.sh
+
 # 1. 确认 Web 与 OpenIM 已启动（见 README 根目录）
 ./tests/scripts/smoke-api.sh
 

@@ -80,18 +80,18 @@ class OpenIMClient:
         sender_user_id: str,
         text: str,
     ) -> dict:
-        """以 Bot 身份向群发送文本消息（占位，M1 实现完整 API）"""
-        url = f"{self.base_url}/msg/send_msg"
+        """以 Bot 身份向群发送文本（Admin API；需已入群）"""
+        admin = await self.get_admin_token()
         payload = {
             "sendID": sender_user_id,
             "groupID": group_id,
+            "senderPlatformID": 5,
             "contentType": 101,
             "content": {"content": text},
             "sessionType": 3,
         }
-        async with httpx.AsyncClient(timeout=30) as client:
-            resp = await client.post(url, json=payload, headers=self._headers())
-            resp.raise_for_status()
-            data = resp.json()
-            logger.info("OpenIM send_group_text: errCode={}", data.get("errCode"))
-            return data
+        try:
+            return await self._post("/msg/send_msg", payload, token=admin)
+        except RuntimeError as e:
+            logger.error("send_group_text failed group={} bot={}: {}", group_id, sender_user_id, e)
+            raise

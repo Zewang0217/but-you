@@ -99,7 +99,15 @@ export function LoginScreen({
       onLocale={onLocale}
     >
       <main className="login-main">
-        <section className="login-card">
+        <section
+          className="login-card"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !busy && !booting) {
+              e.preventDefault();
+              onLogin();
+            }
+          }}
+        >
           <h2>{t("login.title")}</h2>
           <p className="hint">{t("login.hint")}</p>
           {pending && (
@@ -128,7 +136,7 @@ export function LoginScreen({
             />
           </label>
           <div className="actions">
-            <button type="button" className="btn-primary" onClick={onLogin} disabled={busy}>
+            <button type="button" className="btn-primary" onClick={onLogin} disabled={busy || booting}>
               {busy ? t("login.loggingIn") : t("login.submit")}
             </button>
           </div>
