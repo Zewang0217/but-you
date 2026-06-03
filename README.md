@@ -2,6 +2,8 @@
 
 多人群聊 AI 协作工具 POC — 人类与 Bot 同群对话，Agent 能力由 DiOS/DiAgent 治理。
 
+**协作 Agent 请先读**：[AGENTS.md](AGENTS.md)（产品级规范、规则索引）。
+
 ## 架构概览
 
 ```
@@ -21,6 +23,13 @@ SeaweedFS S3           ← 业务文件存储
 - **IM Bridge API**：`apps/im-bridge/`（:8100）
 
 详细架构见 [docs/architecture.md](docs/architecture.md)。
+
+## 回归测试
+
+- 用例：`tests/cases/`
+- 冒烟：`./tests/scripts/smoke-api.sh`
+- Agent 契约：`.cursor/skills/but-you-qa-regression/SKILL.md`
+- 最近报告：`tests/reports/2026-06-03-retest.md`
 
 ## 快速开始
 
