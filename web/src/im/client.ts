@@ -12,18 +12,44 @@ export type IMClient = ReturnType<typeof getSDK> & {
 
 const im = getSDK() as IMClient;
 
+/** 串行化 login/logout，避免 10102 LoginRepeatError */
+let authChain: Promise<void> = Promise.resolve();
+
 export function getIM(): IMClient {
   return im;
 }
 
-/** 避免重复 login 导致 10102 */
+export function runImAuth<T>(fn: () => Promise<T>): Promise<T> {
+  const run = authChain.then(() => fn());
+  authChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+/** 退出至 Logout 态；Logging / Logged 均先 logout */
 export async function ensureLoggedOut(): Promise<void> {
   try {
     const res = await im.getLoginStatus();
-    if (res.data === LoginStatus.Logged) {
-      await im.logout();
-    }
+    if (res.data === LoginStatus.Logout) return;
   } catch {
-    /* 未登录 */
+    /* 继续尝试 logout */
+  }
+
+  try {
+    await im.logout();
+  } catch {
+    /* ignore */
+  }
+
+  for (let i = 0; i < 30; i++) {
+    try {
+      const res = await im.getLoginStatus();
+      if (res.data === LoginStatus.Logout) return;
+    } catch {
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 100));
   }
 }

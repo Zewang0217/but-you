@@ -29,10 +29,10 @@ import { SessionList } from "./components/SessionList";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { ShellNav } from "./components/ShellNav";
 import { openimConfig } from "./config/openim";
-import { botLabel, isBotUserId, messageMentionsBot } from "./config/bots";
+import { botLabel, BOT_USER_IDS, isBotUserId, messageMentionsBot } from "./config/bots";
 import { useTranslation } from "./context/I18nProvider";
 import { useImConnection } from "./hooks/useImConnection";
-import { ensureLoggedOut, getIM } from "./im/client";
+import { ensureLoggedOut, getIM, runImAuth } from "./im/client";
 import { parseLatestMsgPreview } from "./lib/conversationPreview";
 import { formatImError } from "./lib/imErrors";
 import { translate } from "./lib/i18n";
@@ -156,6 +156,7 @@ export default function App() {
       setAddFriendResults([]);
       setInfo("");
       setError(message ?? "");
+      setBooting(false);
     },
     [clearBotWait],
   );
@@ -203,47 +204,52 @@ export default function App() {
     [toChatMsg, clearBotWait],
   );
 
-  const refreshSessions = useCallback(async (): Promise<GroupItem[]> => {
-    const im = getIM();
-    const res = await im.getJoinedGroupListPage({ offset: 0, count: 200 });
-    const data = res.data;
-    const groups = Array.isArray(data)
-      ? data
-      : ((data as { groups?: GroupItem[] })?.groups ?? []);
-
-    let convMap = new Map<string, { preview: string; lastTime: number; unread: number }>();
+  const refreshSessions = useCallback(async (opts?: { strict?: boolean }): Promise<GroupItem[]> => {
     try {
-      const convRes = await im.getConversationListSplit({ offset: 0, count: 200 });
-      const convs = convRes.data ?? [];
-      for (const c of convs) {
-        if (!c.groupID) continue;
-        convMap.set(c.groupID, {
-          preview: parseLatestMsgPreview(c.latestMsg),
-          lastTime: c.latestMsgSendTime ?? 0,
-          unread: c.unreadCount ?? 0,
-        });
+      const im = getIM();
+      const res = await im.getJoinedGroupListPage({ offset: 0, count: 200 });
+      const data = res.data;
+      const groups = Array.isArray(data)
+        ? data
+        : ((data as { groups?: GroupItem[] })?.groups ?? []);
+
+      let convMap = new Map<string, { preview: string; lastTime: number; unread: number }>();
+      try {
+        const convRes = await im.getConversationListSplit({ offset: 0, count: 200 });
+        const convs = convRes.data ?? [];
+        for (const c of convs) {
+          if (!c.groupID) continue;
+          convMap.set(c.groupID, {
+            preview: parseLatestMsgPreview(c.latestMsg),
+            lastTime: c.latestMsgSendTime ?? 0,
+            unread: c.unreadCount ?? 0,
+          });
+        }
+      } catch {
+        /* 会话列表可选 */
       }
-    } catch {
-      /* 会话列表可选 */
+
+      const rows: SessionRow[] = groups
+        .map((g) => {
+          const meta = convMap.get(g.groupID);
+          return {
+            groupID: g.groupID,
+            groupName: g.groupName,
+            memberCount: g.memberCount,
+            ownerUserID: g.ownerUserID,
+            preview: meta?.preview,
+            lastTime: meta?.lastTime,
+            unreadCount: meta?.unread ?? 0,
+          };
+        })
+        .sort((a, b) => (b.lastTime ?? 0) - (a.lastTime ?? 0));
+
+      setSessions(rows);
+      return groups;
+    } catch (e) {
+      if (opts?.strict) throw e;
+      return [];
     }
-
-    const rows: SessionRow[] = groups
-      .map((g) => {
-        const meta = convMap.get(g.groupID);
-        return {
-          groupID: g.groupID,
-          groupName: g.groupName,
-          memberCount: g.memberCount,
-          ownerUserID: g.ownerUserID,
-          preview: meta?.preview,
-          lastTime: meta?.lastTime,
-          unreadCount: meta?.unread ?? 0,
-        };
-      })
-      .sort((a, b) => (b.lastTime ?? 0) - (a.lastTime ?? 0));
-
-    setSessions(rows);
-    return groups;
   }, []);
 
   const refreshFriends = useCallback(async () => {
@@ -265,14 +271,35 @@ export default function App() {
 
   const loadGroupMembers = useCallback(async (gid: string) => {
     try {
-      const res = await getIM().getGroupMemberList({
+      const im = getIM();
+      const res = await im.getGroupMemberList({
         groupID: gid,
         filter: 0,
         offset: 0,
         count: 200,
       });
       const list = (res.data ?? []) as GroupMemberItem[];
-      setMentionMembers(list.map(mapMemberToMention));
+      const members = list.map(mapMemberToMention);
+      const seen = new Set(members.map((m) => m.userID));
+
+      for (const botId of BOT_USER_IDS) {
+        if (seen.has(botId)) continue;
+        try {
+          const info = await im.getSpecifiedGroupMembersInfo({
+            groupID: gid,
+            userIDList: [botId],
+          });
+          const row = (info.data ?? []).find((m) => m.userID === botId);
+          if (row) {
+            members.push(mapMemberToMention(row));
+            seen.add(botId);
+          }
+        } catch {
+          /* Bot 可能未入群 */
+        }
+      }
+
+      setMentionMembers(members);
     } catch {
       setMentionMembers([]);
     }
@@ -312,6 +339,9 @@ export default function App() {
 
     const saved = loadSession();
     if (saved) {
+      setSessions([]);
+      setActiveGroup(null);
+      setMessages([]);
       setAccount(saved.account);
       if (saved.nickname) setNickname(saved.nickname);
       setBooting(true);
@@ -479,73 +509,87 @@ export default function App() {
     chatToken: string;
     account?: string;
     nickname?: string;
-  }) => {
-    try {
-      await ensureLoggedOut();
-      const im = getIM();
-      setConn("connecting");
-      setError("");
-      await new Promise<void>((resolve, reject) => {
-        const onOk = () => {
-          im.off(CbEvents.OnConnectSuccess, onOk);
-          im.off(CbEvents.OnConnectFailed, onFail);
-          setConn("connected");
-          resolve();
-        };
-        const onFail = ({ errMsg }: CallbackEvent<unknown>) => {
-          im.off(CbEvents.OnConnectSuccess, onOk);
-          im.off(CbEvents.OnConnectFailed, onFail);
-          setConn("failed");
-          reject(new Error(errMsg || t("app.imConnectFailed")));
-        };
-        im.on(CbEvents.OnConnectSuccess, onOk);
-        im.on(CbEvents.OnConnectFailed, onFail);
-        im.login({
-          userID: auth.userID,
-          token: auth.imToken,
-          platformID: 5,
-          wsAddr: openimConfig.wsAddr,
-          apiAddr: openimConfig.apiAddr,
-        }).catch(reject);
-      });
-
-      let displayNick = auth.nickname ?? "";
+  }) =>
+    runImAuth(async () => {
       try {
-        const self = await im.getSelfUserInfo();
-        if (self.data?.nickname) displayNick = self.data.nickname;
-      } catch {
-        /* ignore */
-      }
+        await ensureLoggedOut();
+        setSessions([]);
+        setActiveGroup(null);
+        setMessages([]);
+        setFriends([]);
+        const im = getIM();
+        setConn("connecting");
+        setError("");
+        await new Promise<void>((resolve, reject) => {
+          const onOk = () => {
+            im.off(CbEvents.OnConnectSuccess, onOk);
+            im.off(CbEvents.OnConnectFailed, onFail);
+            setConn("connected");
+            resolve();
+          };
+          const onFail = ({ errMsg }: CallbackEvent<unknown>) => {
+            im.off(CbEvents.OnConnectSuccess, onOk);
+            im.off(CbEvents.OnConnectFailed, onFail);
+            setConn("failed");
+            reject(new Error(errMsg || t("app.imConnectFailed")));
+          };
+          im.on(CbEvents.OnConnectSuccess, onOk);
+          im.on(CbEvents.OnConnectFailed, onFail);
+          im.login({
+            userID: auth.userID,
+            token: auth.imToken,
+            platformID: 5,
+            wsAddr: openimConfig.wsAddr,
+            apiAddr: openimConfig.apiAddr,
+          }).catch(reject);
+        });
 
-      setActiveGroup(null);
-      setMessages([]);
-      await refreshSessions();
-      await refreshFriends();
+        let displayNick = auth.nickname ?? "";
+        try {
+          const self = await im.getSelfUserInfo();
+          if (self.data?.nickname) displayNick = self.data.nickname;
+        } catch {
+          /* ignore */
+        }
 
-      const displayAccount = auth.account?.trim() || account.trim() || auth.userID;
-      setUserID(auth.userID);
-      setChatToken(auth.chatToken);
-      setAccount(displayAccount);
-      if (displayNick) setNickname(displayNick);
-      saveSession({
-        userID: auth.userID,
-        imToken: auth.imToken,
-        chatToken: auth.chatToken,
-        account: displayAccount,
-        nickname: displayNick || undefined,
-      });
+        setActiveGroup(null);
+        setMessages([]);
+        await refreshSessions({ strict: true });
+        await refreshFriends();
 
-      if (getPendingInvite()) {
-        await processPendingInvite();
-      } else {
+        const displayAccount = auth.account?.trim() || account.trim() || auth.userID;
+        setUserID(auth.userID);
+        setChatToken(auth.chatToken);
+        setAccount(displayAccount);
+        if (displayNick) setNickname(displayNick);
+        saveSession({
+          userID: auth.userID,
+          imToken: auth.imToken,
+          chatToken: auth.chatToken,
+          account: displayAccount,
+          nickname: displayNick || undefined,
+        });
+
+        if (getPendingInvite()) {
+          await processPendingInvite();
+        }
         setScreen("main");
         setNavTab("chat");
+      } catch (e) {
+        await ensureLoggedOut();
+        clearSession();
+        setScreen("login");
+        setNavTab("chat");
+        setConn("idle");
+        setUserID("");
+        setChatToken("");
+        setSessions([]);
+        setActiveGroup(null);
+        setMessages([]);
+        setFriends([]);
+        throw e;
       }
-    } catch (e) {
-      resetToLogin();
-      throw e;
-    }
-  };
+    });
 
   const handleLogin = async () => {
     const acc = account.trim();
@@ -777,7 +821,7 @@ export default function App() {
     resetToLogin();
   };
 
-  if (screen === "login") {
+  if (screen !== "main" || !userID) {
     return (
       <LoginScreen
         account={account}
