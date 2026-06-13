@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     s3_secret_key: str = "butyou-secret"
     s3_bucket: str = "butyou-files"
     s3_region: str = "us-east-1"
+    filer_public_base: str = "http://127.0.0.1:8888"  # 外部可访问的 SeaweedFS Filer HTTP 地址
 
     # OAuth2 SSO（未配置或 oauth2_enabled=false 时 Web 不展示 SSO 入口）
     oauth2_enabled: bool = False

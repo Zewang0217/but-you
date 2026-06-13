@@ -1,14 +1,16 @@
 """But-You IM Bridge — OpenIM ↔ DiOS 桥接服务"""
 
+import base64
+
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.auth import sso as sso_auth
 from app.config import get_settings
-from app.services.storage import ensure_bucket
+from app.services.storage import ensure_bucket, upload_bytes
 from app.webhook import openim as openim_webhook
 
 
@@ -44,6 +46,26 @@ def create_app() -> FastAPI:
     @app.get("/health")
     async def health():
         return {"status": "ok", "service": "im-bridge"}
+
+    @app.post("/upload")
+    async def upload_file(request: Request):
+        """DiAgent 文件上传：base64 编码的文件 → SeaweedFS S3 → HTTP URL."""
+        body = await request.json()
+        file_name = body.get("file_name", "untitled")
+        file_content_b64 = body.get("file_content", "")
+        content_type = body.get("content_type", "application/octet-stream")
+
+        data = base64.b64decode(file_content_b64)
+        file_size = len(data)
+
+        import uuid
+        key = f"{uuid.uuid4().hex[:8]}/{file_name}"
+
+        upload_bytes(key, data, content_type)
+
+        settings = get_settings()
+        url = f"{settings.filer_public_base.rstrip('/')}/{settings.s3_bucket}/{key}"
+        return {"url": url, "file_name": file_name, "file_size": file_size}
 
     return app
 
