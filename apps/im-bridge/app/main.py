@@ -6,11 +6,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from loguru import logger
 
 from app.auth import sso as sso_auth
 from app.config import get_settings
-from app.services.storage import ensure_bucket, upload_bytes
+from app.services.storage import ensure_bucket, get_s3_client, upload_bytes
 from app.webhook import openim as openim_webhook
 
 
@@ -64,8 +65,27 @@ def create_app() -> FastAPI:
         upload_bytes(key, data, content_type)
 
         settings = get_settings()
-        url = f"{settings.filer_public_base.rstrip('/')}/{settings.s3_bucket}/{key}"
+        url = f"{settings.filer_public_base.rstrip('/')}/files/{key}"
         return {"url": url, "file_name": file_name, "file_size": file_size}
+
+    @app.get("/files/{key:path}")
+    async def download_file(key: str):
+        """从 S3 读取文件并返回下载（代理 SeaweedFS S3 → HTTP）."""
+        s = get_settings()
+        client = get_s3_client()
+        try:
+            resp = client.get_object(Bucket=s.s3_bucket, Key=key)
+        except Exception as e:
+            logger.warning("S3 get_object failed: key={} err={}", key, e)
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail": "file not found"}, status_code=404)
+
+        content_type = resp.get("ContentType", "application/octet-stream")
+        return StreamingResponse(
+            resp["Body"].iter_chunks(chunk_size=64 * 1024),
+            media_type=content_type,
+            headers={"Content-Disposition": f'inline; filename="{key.split("/")[-1]}"'},
+        )
 
     return app
 
