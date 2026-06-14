@@ -1260,26 +1260,65 @@ button.theme-segment-btn {
   background: var(--md-code-bg);
   border: 1px solid var(--md-code-border);
   border-radius: var(--radius-md);
-  padding: 10px 12px;
   margin: 0.5em 0;
-  overflow-x: auto;
-  position: relative;
+  overflow: hidden;
 }
 .md-body pre code {
+  display: block;
   background: none;
-  padding: 0;
+  padding: 12px 14px;
   font-size: 0.82em;
+  line-height: 1.55;
   color: var(--md-code-text);
   white-space: pre-wrap;
   word-break: break-word;
+  tab-size: 2;
+  overflow-x: auto;
+}
+/* 代码块头部栏 */
+.md-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 5px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--md-code-border);
 }
 .md-code-lang {
-  position: absolute;
-  top: 4px;
-  right: 10px;
   font-size: 0.7em;
+  font-weight: 500;
   color: var(--text-muted);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* 复制按钮 */
+.md-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72em;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.md-code-copy:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+.md-code-copy:active {
+  color: var(--accent);
+}
+
+/* 亮色主题覆盖 */
+html[data-theme="light"] .md-code-head {
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-theme="light"] .md-code-copy:hover {
+  background: rgba(0, 0, 0, 0.06);
 }
 .md-body blockquote {
   margin: 0.5em 0;
@@ -1348,6 +1387,17 @@ button.theme-segment-btn {
 .md-body img {
   max-width: 100%;
   border-radius: var(--radius-sm);
+}
+/* Mermaid 图表容器 */
+.md-mermaid {
+  display: flex;
+  justify-content: center;
+  padding: 16px 14px;
+  overflow-x: auto;
+}
+.md-mermaid svg {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ── File Card ── */
