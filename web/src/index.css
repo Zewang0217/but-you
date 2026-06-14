@@ -1211,6 +1211,62 @@ button.theme-segment-btn {
   margin-bottom: 4px;
 }
 
+/* ── File Card ── */
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--bubble-other-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.file-card:hover {
+  border-color: var(--accent);
+  background: var(--list-hover);
+}
+
+.file-card-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.file-card-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.file-card-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.file-card-sep {
+  margin: 0 4px;
+}
+
 .chat-footer {
   display: flex;
   gap: 10px;

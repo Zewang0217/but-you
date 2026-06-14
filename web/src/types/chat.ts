@@ -1,5 +1,12 @@
 export type ChatMsgStatus = "sending" | "sent" | "failed";
 
+export type FileAttachment = {
+  url: string;
+  name: string;
+  size?: number;
+  ext?: string;
+};
+
 export type ChatMsg = {
   id: string;
   from: string;
@@ -10,6 +17,7 @@ export type ChatMsg = {
   status?: ChatMsgStatus;
   retryText?: string;
   system?: boolean;
+  attachment?: FileAttachment;
 };
 
 export type HistoryState = "idle" | "loading" | "done" | "error";

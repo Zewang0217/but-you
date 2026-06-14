@@ -94,6 +94,7 @@ export default {
     mentionPicker: "选择 @ 成员",
     back: "返回",
     ai: "AI",
+    fileDownload: "点击下载",
   },
   settings: {
     title: "设置",

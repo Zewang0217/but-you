@@ -61,7 +61,7 @@ import {
   setThemePreference,
   type ThemePreference,
 } from "./lib/theme";
-import type { ChatMsg, HistoryState, SessionRow } from "./types/chat";
+import type { ChatMsg, FileAttachment, HistoryState, SessionRow } from "./types/chat";
 import type { FriendRow } from "./types/friend";
 import type { NavTab } from "./types/nav";
 import { parseAtUserIds } from "./utils/atMention";
@@ -190,7 +190,24 @@ export default function App() {
       const id = m.clientMsgID || m.serverMsgID;
       if (!id) return null;
       const text = messageText(m).trim();
-      if (!text) return null;
+
+      // 提取文件附件（OpenIM contentType 105）
+      let attachment: FileAttachment | undefined;
+      if (m.fileElem) {
+        const ext = (m.fileElem.fileName || "").includes(".")
+          ? (m.fileElem.fileName || "").split(".").pop()?.toLowerCase() || ""
+          : "";
+        attachment = {
+          url: m.fileElem.sourceUrl || "",
+          name: m.fileElem.fileName || "file",
+          size: m.fileElem.fileSize,
+          ext,
+        };
+      }
+
+      // 文件消息允许 text 为空（只有卡片没有文本）
+      if (!text && !attachment) return null;
+
       const bot = isBotUserId(m.sendID);
       return {
         id,
@@ -200,6 +217,7 @@ export default function App() {
         mine: m.sendID === userID,
         isBot: bot,
         status: "sent",
+        attachment,
       };
     },
     [userID],
