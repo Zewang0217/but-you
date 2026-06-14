@@ -125,7 +125,9 @@ class DiOSClient:
     async def _stream_chat(self, payload: dict, agent: dict) -> str:
         """流式调用 DiOS Chat API，收集 content 后返回完整文本。"""
         payload = {**payload, "stream": True}
-        async with httpx.AsyncClient(timeout=300) as client:
+        s = get_settings()
+        timeout = s.file_chat_timeout if payload.get("custom_fields", {}).get("group_id") else s.chat_timeout
+        async with httpx.AsyncClient(timeout=timeout) as client:
             async with client.stream(
                 "POST", f"{self.base_url}/api/apps/chat/completions", json=payload
             ) as resp:
@@ -141,5 +143,5 @@ class DiOSClient:
                             if delta and delta.get("content"):
                                 collected.append(delta["content"])
                         except Exception:
-                            pass
+                            logger.warning("failed to parse SSE chunk: {}", line[:100])
                 return "".join(collected)

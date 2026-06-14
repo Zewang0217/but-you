@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     s3_region: str = "us-east-1"
     filer_public_base: str = "http://127.0.0.1:8100"  # im-bridge 文件下载地址（/files/{key}）
 
+    chat_timeout: int = 60      # 普通聊天超时（秒）
+    file_chat_timeout: int = 300  # 文件生成等长耗时场景超时（秒）
+
     # OAuth2 SSO（未配置或 oauth2_enabled=false 时 Web 不展示 SSO 入口）
     oauth2_enabled: bool = False
     oauth2_provider_label: str = "企业 SSO"

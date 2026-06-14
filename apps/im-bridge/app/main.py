@@ -1,6 +1,7 @@
 """But-You IM Bridge — OpenIM ↔ DiOS 桥接服务"""
 
 import base64
+import posixpath
 import urllib.parse
 
 from contextlib import asynccontextmanager
@@ -99,6 +100,11 @@ def create_app() -> FastAPI:
     @app.get("/files/{key:path}")
     async def download_file(key: str):
         """从 S3 读取文件并返回下载（代理 SeaweedFS S3 → HTTP）."""
+        key = posixpath.normpath(key)
+        if key.startswith("..") or key.startswith("/"):
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail": "invalid key"}, status_code=400)
+
         s = get_settings()
         client = get_s3_client()
         try:
