@@ -54,6 +54,15 @@ html:not([data-theme]) {
   --msg-avatar-bg: #3b82f6;
   --settings-card-bg: #2f2f2f;
   --settings-card-border: #424242;
+  --md-code-bg: #1a1a2e;
+  --md-code-border: #3d3d3d;
+  --md-code-text: #e2e8f0;
+  --md-blockquote-bg: rgba(88, 166, 255, 0.06);
+  --md-blockquote-border: var(--accent);
+  --md-table-border: var(--list-border);
+  --md-table-head-bg: var(--search-bg);
+  --md-link-color: var(--accent);
+  --md-hr-color: var(--list-border);
 }
 
 html[data-theme="light"] {
@@ -99,6 +108,15 @@ html[data-theme="light"] {
   --msg-avatar-bg: #3b82f6;
   --settings-card-bg: #ffffff;
   --settings-card-border: #e3e3e3;
+  --md-code-bg: #f4f4f5;
+  --md-code-border: #e3e3e3;
+  --md-code-text: #1a1a2e;
+  --md-blockquote-bg: rgba(37, 99, 235, 0.04);
+  --md-blockquote-border: var(--accent);
+  --md-table-border: var(--list-border);
+  --md-table-head-bg: var(--search-bg);
+  --md-link-color: var(--accent);
+  --md-hr-color: var(--list-border);
 }
 
 * {
@@ -1209,6 +1227,127 @@ button.theme-segment-btn {
   font-size: 0.7rem;
   color: var(--text-muted);
   margin-bottom: 4px;
+}
+
+/* ── Markdown 渲染 ── */
+.md-body p {
+  margin: 0 0 0.5em;
+}
+.md-body p:last-child {
+  margin-bottom: 0;
+}
+.md-body strong {
+  font-weight: 600;
+  color: inherit;
+}
+.md-body em {
+  font-style: italic;
+  color: inherit;
+}
+.md-body del {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.md-body code {
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Code", monospace;
+  font-size: 0.85em;
+  background: var(--md-code-bg);
+  color: var(--md-code-text);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.md-body pre {
+  background: var(--md-code-bg);
+  border: 1px solid var(--md-code-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 0.5em 0;
+  overflow-x: auto;
+  position: relative;
+}
+.md-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.82em;
+  color: var(--md-code-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.md-code-lang {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.md-body blockquote {
+  margin: 0.5em 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--md-blockquote-border);
+  background: var(--md-blockquote-bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-muted);
+}
+.md-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+.md-body ul,
+.md-body ol {
+  margin: 0.4em 0;
+  padding-left: 1.5em;
+}
+.md-body li {
+  margin: 0.15em 0;
+}
+.md-body a {
+  color: var(--md-link-color);
+  text-decoration: none;
+}
+.md-body a:hover {
+  text-decoration: underline;
+}
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  margin: 0.6em 0 0.3em;
+  font-weight: 600;
+  color: inherit;
+  line-height: 1.3;
+}
+.md-body h1 { font-size: 1.3em; }
+.md-body h2 { font-size: 1.15em; }
+.md-body h3 { font-size: 1.05em; }
+.md-body h4,
+.md-body h5,
+.md-body h6 { font-size: 1em; }
+.md-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.4em 0;
+  font-size: 0.85em;
+}
+.md-body th,
+.md-body td {
+  border: 1px solid var(--md-table-border);
+  padding: 5px 8px;
+  text-align: left;
+}
+.md-body th {
+  background: var(--md-table-head-bg);
+  font-weight: 600;
+}
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--md-hr-color);
+  margin: 0.6em 0;
+}
+.md-body img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
 }
 
 /* ── File Card ── */
