@@ -1,8 +1,6 @@
 """OpenIM Webhook 处理"""
 
 import asyncio
-import re
-import urllib.request
 
 from fastapi import APIRouter, Request
 from loguru import logger
@@ -49,6 +47,8 @@ async def _reply_in_group(
             agent_id,
             [{"role": "user", "content": user_text}],
             session_id=f"group:{group_id}",
+            group_id=group_id,
+            bot_uid=bot_uid,
         )
         if not reply or not reply.strip():
             raise ValueError("empty DiOS reply")
@@ -61,56 +61,6 @@ async def _reply_in_group(
         logger.info("Bot {} replied in group {}", bot_uid, group_id)
     except Exception:
         logger.exception("send_group_text failed for group {}", group_id)
-
-    _maybe_send_files(oim, group_id, bot_uid, reply)
-
-
-def _file_name_from_url(url: str) -> str:
-    from urllib.parse import urlparse, unquote
-    path = unquote(urlparse(url).path)
-    name = path.rsplit("/", 1)[-1].rsplit("?", 1)[0]
-    return name or "download"
-
-
-def _fetch_file_size(url: str) -> int:
-    """HEAD 文件获取大小，内部 URL 替换为容器可访问地址。"""
-    internal_url = url.replace("127.0.0.1:8888", "seaweedfs-filer:8888").replace("localhost:8888", "seaweedfs-filer:8888")
-    try:
-        req = urllib.request.Request(internal_url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            return int(resp.headers.get("Content-Length", 0))
-    except Exception:
-        return 0
-
-
-def _maybe_send_files(
-    oim: OpenIMClient,
-    group_id: str,
-    bot_uid: str,
-    text: str,
-) -> None:
-    """检测回复中的文件下载 URL，发送 OpenIM 文件消息。"""
-    urls = re.findall(r"https?://[^\s）)]+", text)
-    if not urls:
-        return
-    for url in urls:
-        file_name = _file_name_from_url(url)
-        file_size = _fetch_file_size(url)
-        if file_size <= 0:
-            continue
-        try:
-            asyncio.create_task(
-                oim.send_group_file(
-                    group_id=group_id,
-                    sender_user_id=bot_uid,
-                    file_url=url,
-                    file_name=file_name,
-                    file_size=file_size,
-                )
-            )
-            logger.info("Bot {} sending file {} to group {}", bot_uid, file_name, group_id)
-        except Exception:
-            logger.exception("send_group_file failed for {}", file_name)
 
 
 async def _openim_webhook_body(command: str, body: dict) -> dict:

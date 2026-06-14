@@ -89,6 +89,8 @@ class DiOSClient:
         agent_id: str,
         messages: list[dict],
         session_id: str | None = None,
+        group_id: str = "",
+        bot_uid: str = "",
     ) -> str:
         """经 DiOS Chat App 调 service Agent（Runtime Manager → DiAgent）。"""
         agent = await self.resolve_agent(agent_id)
@@ -100,6 +102,12 @@ class DiOSClient:
         }
         if session_id:
             payload["session_id"] = session_id
+        if group_id or bot_uid:
+            payload["custom_fields"] = {
+                **(payload.get("custom_fields") or {}),
+                "group_id": group_id or "",
+                "bot_uid": bot_uid or "",
+            }
 
         try:
             content = await self._stream_chat(payload, agent)

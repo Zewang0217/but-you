@@ -1,6 +1,7 @@
 """But-You IM Bridge — OpenIM ↔ DiOS 桥接服务"""
 
 import base64
+import urllib.parse
 
 from contextlib import asynccontextmanager
 
@@ -11,6 +12,7 @@ from loguru import logger
 
 from app.auth import sso as sso_auth
 from app.config import get_settings
+from app.services.openim_client import OpenIMClient
 from app.services.storage import ensure_bucket, get_s3_client, upload_bytes
 from app.webhook import openim as openim_webhook
 
@@ -50,11 +52,18 @@ def create_app() -> FastAPI:
 
     @app.post("/upload")
     async def upload_file(request: Request):
-        """DiAgent 文件上传：base64 编码的文件 → SeaweedFS S3 → HTTP URL."""
+        """文件上传：base64 → S3，可选发送文件消息到群聊。
+
+        当 DiAgent upload_file tool 传入 group_id + sender_user_id 时，
+        上传完成后自动通过 OpenIM 发送文件消息（contentType 105），
+        群聊中会渲染为文件卡片。
+        """
         body = await request.json()
         file_name = body.get("file_name", "untitled")
         file_content_b64 = body.get("file_content", "")
         content_type = body.get("content_type", "application/octet-stream")
+        group_id = body.get("group_id", "")
+        sender_user_id = body.get("sender_user_id", "")
 
         data = base64.b64decode(file_content_b64)
         file_size = len(data)
@@ -66,7 +75,26 @@ def create_app() -> FastAPI:
 
         settings = get_settings()
         url = f"{settings.filer_public_base.rstrip('/')}/files/{key}"
-        return {"url": url, "file_name": file_name, "file_size": file_size}
+        result = {"status": "ok", "url": url, "file_name": file_name, "file_size": file_size}
+
+        # 如果传了群聊上下文，直接发送文件消息到群聊
+        if group_id and sender_user_id:
+            try:
+                oim = OpenIMClient()
+                await oim.send_group_file(
+                    group_id=group_id,
+                    sender_user_id=sender_user_id,
+                    file_url=url,
+                    file_name=file_name,
+                    file_size=file_size,
+                )
+                result["status"] = "sent"
+                logger.info("File sent to group {}: {}", group_id, file_name)
+            except Exception:
+                logger.exception("send_group_file failed for {}", file_name)
+                result["status"] = "uploaded"
+
+        return result
 
     @app.get("/files/{key:path}")
     async def download_file(key: str):
@@ -81,10 +109,14 @@ def create_app() -> FastAPI:
             return JSONResponse({"detail": "file not found"}, status_code=404)
 
         content_type = resp.get("ContentType", "application/octet-stream")
+        raw_name = key.split("/")[-1]
+        encoded = urllib.parse.quote(raw_name, safe="")
+        # RFC 5987 编码，支持中文等非 ASCII 字符
+        disp = f'inline; filename*=UTF-8\'\'{encoded}'
         return StreamingResponse(
             resp["Body"].iter_chunks(chunk_size=64 * 1024),
             media_type=content_type,
-            headers={"Content-Disposition": f'inline; filename="{key.split("/")[-1]}"'},
+            headers={"Content-Disposition": disp},
         )
 
     return app
