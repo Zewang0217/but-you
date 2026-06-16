@@ -47,6 +47,8 @@ async def _reply_in_group(
             agent_id,
             [{"role": "user", "content": user_text}],
             session_id=f"group:{group_id}",
+            group_id=group_id,
+            bot_uid=bot_uid,
         )
         if not reply or not reply.strip():
             raise ValueError("empty DiOS reply")

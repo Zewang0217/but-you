@@ -94,6 +94,7 @@ export default {
     mentionPicker: "Pick member to @",
     back: "Back",
     ai: "AI",
+    fileDownload: "Click to download",
   },
   settings: {
     title: "Settings",

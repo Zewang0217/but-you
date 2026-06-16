@@ -95,3 +95,35 @@ class OpenIMClient:
         except RuntimeError as e:
             logger.error("send_group_text failed group={} bot={}: {}", group_id, sender_user_id, e)
             raise
+
+    async def send_group_file(
+        self,
+        group_id: str,
+        sender_user_id: str,
+        file_url: str,
+        file_name: str,
+        file_size: int,
+    ) -> dict:
+        """以 Bot 身份向群发送文件消息（contentType: 105）。"""
+        admin = await self.get_admin_token()
+        ext = file_name.rsplit(".", 1)[-1].lower() if "." in file_name else ""
+        payload = {
+            "sendID": sender_user_id,
+            "groupID": group_id,
+            "senderPlatformID": 5,
+            "contentType": 105,
+            "content": {
+                "sourceUrl": file_url,
+                "fileName": file_name,
+                "fileSize": file_size,
+                "fileType": ext,
+            },
+            "sessionType": 3,
+        }
+        try:
+            return await self._post("/msg/send_msg", payload, token=admin)
+        except RuntimeError as e:
+            logger.error(
+                "send_group_file failed group={} bot={}: {}", group_id, sender_user_id, e
+            )
+            raise

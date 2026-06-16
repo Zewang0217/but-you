@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import httpx
 from loguru import logger
 
@@ -87,6 +89,8 @@ class DiOSClient:
         agent_id: str,
         messages: list[dict],
         session_id: str | None = None,
+        group_id: str = "",
+        bot_uid: str = "",
     ) -> str:
         """经 DiOS Chat App 调 service Agent（Runtime Manager → DiAgent）。"""
         agent = await self.resolve_agent(agent_id)
@@ -98,19 +102,16 @@ class DiOSClient:
         }
         if session_id:
             payload["session_id"] = session_id
+        if group_id or bot_uid:
+            payload["custom_fields"] = {
+                **(payload.get("custom_fields") or {}),
+                "group_id": group_id or "",
+                "bot_uid": bot_uid or "",
+            }
 
         try:
-            async with httpx.AsyncClient(timeout=25) as client:
-                resp = await client.post(
-                    f"{self.base_url}/api/apps/chat/completions",
-                    json=payload,
-                )
-                if resp.status_code == 404:
-                    raise ValueError("chat API not available (old DiOS backend?)")
-                resp.raise_for_status()
-                data = resp.json()
-            content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
-            if isinstance(content, str) and content.strip():
+            content = await self._stream_chat(payload, agent)
+            if content and content.strip():
                 return content.strip()
             raise ValueError("empty DiOS chat reply")
         except Exception:
@@ -120,3 +121,27 @@ class DiOSClient:
                 messages=messages,
                 model_name=(agent.get("model") or "").strip() or self._llm_model,
             )
+
+    async def _stream_chat(self, payload: dict, agent: dict) -> str:
+        """流式调用 DiOS Chat API，收集 content 后返回完整文本。"""
+        payload = {**payload, "stream": True}
+        s = get_settings()
+        timeout = s.file_chat_timeout if payload.get("custom_fields", {}).get("group_id") else s.chat_timeout
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            async with client.stream(
+                "POST", f"{self.base_url}/api/apps/chat/completions", json=payload
+            ) as resp:
+                if resp.status_code == 404:
+                    raise ValueError("chat API not available")
+                resp.raise_for_status()
+                collected: list[str] = []
+                async for line in resp.aiter_lines():
+                    if line.startswith("data: ") and not line.startswith("data: [DONE]"):
+                        try:
+                            chunk = json.loads(line[6:])
+                            delta = chunk.get("choices", [{}])[0].get("delta", {})
+                            if delta and delta.get("content"):
+                                collected.append(delta["content"])
+                        except Exception:
+                            logger.warning("failed to parse SSE chunk: {}", line[:100])
+                return "".join(collected)

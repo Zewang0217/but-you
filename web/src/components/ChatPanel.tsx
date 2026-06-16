@@ -4,6 +4,8 @@ import type { ChatUser } from "../api/openimChat";
 import { RECOMMENDED_INVITE_BOTS, botLabel, isBotUserId } from "../config/bots";
 import { useTranslation } from "../context/I18nProvider";
 import type { ChatMsg, HistoryState } from "../types/chat";
+import { FileCard } from "./FileCard";
+import { MarkdownMessage } from "./MarkdownMessage";
 
 export type MentionMember = {
   userID: string;
@@ -255,7 +257,8 @@ export function ChatPanel({
                       )}
                     </span>
                   )}
-                  <span>{m.text}</span>
+                  {m.text && <MarkdownMessage text={m.text} />}
+                  {m.attachment && <FileCard attachment={m.attachment} />}
                   {m.status === "sending" && (
                     <span className="msg-status">{t("chat.sending")}</span>
                   )}
