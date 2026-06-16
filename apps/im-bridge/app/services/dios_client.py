@@ -136,12 +136,17 @@ class DiOSClient:
                 resp.raise_for_status()
                 collected: list[str] = []
                 async for line in resp.aiter_lines():
-                    if line.startswith("data: ") and not line.startswith("data: [DONE]"):
-                        try:
-                            chunk = json.loads(line[6:])
-                            delta = chunk.get("choices", [{}])[0].get("delta", {})
-                            if delta and delta.get("content"):
-                                collected.append(delta["content"])
-                        except Exception:
-                            logger.warning("failed to parse SSE chunk: {}", line[:100])
+                    # 兼容 "data: " 和 "data:" 两种格式
+                    if not line.startswith("data:"):
+                        continue
+                    payload_str = line[5:].lstrip()
+                    if payload_str == "[DONE]":
+                        break
+                    try:
+                        chunk = json.loads(payload_str)
+                        delta = chunk.get("choices", [{}])[0].get("delta", {})
+                        if delta and delta.get("content"):
+                            collected.append(delta["content"])
+                    except Exception:
+                        logger.warning("failed to parse SSE chunk: {}", line[:100])
                 return "".join(collected)

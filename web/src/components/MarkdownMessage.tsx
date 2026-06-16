@@ -2,6 +2,7 @@ import { memo, useState, useCallback, useEffect, useRef, useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import mermaid from "mermaid";
+import { useTranslation } from "../context/I18nProvider";
 
 let _mermaidReady = false;
 
@@ -67,17 +68,23 @@ function MermaidRenderer({ id, source }: { id: string; source: string }) {
 
 /** 代码块（带头部：语言标签 + 复制按钮；mermaid 特殊渲染为图表） */
 function CodeBlock({ className, children }: any) {
+  const { t } = useTranslation();
   const match = /language-(\w+)/.exec(className || "");
   const lang = match ? match[1] : "";
   const text = String(children).replace(/\n$/, "");
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
+    if (!navigator.clipboard?.writeText) return;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      /* 剪贴板不可用或被拒绝，静默忽略 */
     });
   }, [text]);
+
+  const copyLabel = copied ? t("chat.copied") : t("chat.copy");
 
   // Mermaid 图表：解析源码 → 渲染 SVG
   if (lang === "mermaid") {
@@ -87,7 +94,7 @@ function CodeBlock({ className, children }: any) {
           <span className="md-code-lang">mermaid</span>
           <button type="button" className="md-code-copy" onClick={handleCopy}>
             <CopyIcon />
-            <span>{copied ? "已复制" : "复制"}</span>
+            <span>{copyLabel}</span>
           </button>
         </div>
         <MermaidBlock source={text} />
@@ -101,7 +108,7 @@ function CodeBlock({ className, children }: any) {
         <span className="md-code-lang">{lang}</span>
         <button type="button" className="md-code-copy" onClick={handleCopy}>
           <CopyIcon />
-          <span>{copied ? "已复制" : "复制"}</span>
+          <span>{copyLabel}</span>
         </button>
       </div>
       <code className={className}>

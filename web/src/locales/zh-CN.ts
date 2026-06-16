@@ -95,6 +95,8 @@ export default {
     back: "返回",
     ai: "AI",
     fileDownload: "点击下载",
+    copy: "复制",
+    copied: "已复制",
   },
   settings: {
     title: "设置",

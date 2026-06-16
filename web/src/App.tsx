@@ -191,29 +191,32 @@ export default function App() {
       if (!id) return null;
       const text = messageText(m).trim();
 
-      // 提取文件附件（OpenIM contentType 105）
+      // 提取文件附件（OpenIM contentType 105）；无 sourceUrl 则不创建
       let attachment: FileAttachment | undefined;
-      if (m.fileElem) {
+      if (m.fileElem && m.fileElem.sourceUrl) {
         const ext = (m.fileElem.fileName || "").includes(".")
           ? (m.fileElem.fileName || "").split(".").pop()?.toLowerCase() || ""
           : "";
         attachment = {
-          url: m.fileElem.sourceUrl || "",
+          url: m.fileElem.sourceUrl,
           name: m.fileElem.fileName || "file",
           size: m.fileElem.fileSize,
           ext,
         };
       }
 
+      // 文件消息：若 text 与文件名重复则置空，避免卡片与文本重复
+      const displayText = attachment && text === attachment.name ? "" : text;
+
       // 文件消息允许 text 为空（只有卡片没有文本）
-      if (!text && !attachment) return null;
+      if (!displayText && !attachment) return null;
 
       const bot = isBotUserId(m.sendID);
       return {
         id,
         sendID: m.sendID,
         from: bot ? botLabel(m.sendID, m.senderNickname) : m.senderNickname || m.sendID,
-        text,
+        text: displayText,
         mine: m.sendID === userID,
         isBot: bot,
         status: "sent",

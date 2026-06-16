@@ -95,6 +95,8 @@ export default {
     back: "Back",
     ai: "AI",
     fileDownload: "Click to download",
+    copy: "Copy",
+    copied: "Copied",
   },
   settings: {
     title: "Settings",

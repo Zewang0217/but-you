@@ -138,13 +138,15 @@ export function FileCard({ attachment }: Props) {
       </span>
       <span className="file-card-info">
         <span className="file-card-name">{attachment.name}</span>
-        {sizeLabel && (
-          <span className="file-card-meta">
-            {sizeLabel}
-            <span className="file-card-sep">·</span>
-            {t("chat.fileDownload")}
-          </span>
-        )}
+        <span className="file-card-meta">
+          {sizeLabel && (
+            <>
+              {sizeLabel}
+              <span className="file-card-sep">·</span>
+            </>
+          )}
+          {t("chat.fileDownload")}
+        </span>
       </span>
     </a>
   );
